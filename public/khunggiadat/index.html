@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tra cứu giá đất 2026 · Avalue KESO</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  công cụ tra cứu cho thẩm định viên Avalue, mặt tiền thương hiệu chỉn chu
+   IDEA   sổ giá đất của thành phố về đêm, có robot KESO trực bàn tra cứu
+   PICTURE skyline đêm nhiều lớp, đèn cửa sổ nhấp nháy, xe chạy ven sông; robot KESO nổi bên cạnh kết quả
+   COLOUR nền graphite đêm, chữ trắng, đỏ Avalue cho thương hiệu và giá, xám bạc phụ, 4 màu vị trí
+   TYPE   Be Vietnam Pro, đậm cho con số
+   LAYOUT hero skyline + tiêu đề; hai thẻ công cụ nổi lên chân hero; điện thoại: hero, tìm, danh sách, kết quả */
+:root{color-scheme:dark;--bg:#0C0F15;--panel:#171C26;--panel2:#10141C;--line:rgba(255,255,255,.12);--ink:#F1F3F6;--mut:#A8AFBC;--red:#E5332B;--red2:#FF8A80;--silver:#C9CCD2;--v1:#3B7BEA;--v2:#1FAE9F;--v3:#F29D38;--v4:#8D9AAE;--warn:#FFB27A}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+svg.sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero{position:relative;overflow:hidden;min-height:clamp(300px,34vw,420px);border-bottom:1px solid rgba(229,51,43,.45)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,15,21,.94) 0%,rgba(12,15,21,.6) 46%,rgba(12,15,21,0) 75%)}
+.hero .hbot{position:absolute;right:max(4vw,24px);bottom:72px;height:clamp(220px,24vw,320px);width:auto;transform-origin:50% 95%;animation:sway 1.6s ease-in-out infinite;filter:drop-shadow(0 18px 24px rgba(0,0,0,.6));pointer-events:none}
+.hero .in{position:relative;padding-block:clamp(26px,4vw,48px) 96px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:46px;height:46px;border-radius:10px;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 18px rgba(0,0,0,.4);overflow:hidden}
+.mark img{width:42px;height:42px;display:block}
+.brand .nm{font-weight:800;font-size:16px;line-height:1.2}
+.brand .rl{font-size:13px;color:var(--red2)}
+h1{margin:22px 0 10px;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:800;max-width:15ch;text-wrap:balance}
+.lede{color:var(--mut);max-width:46ch;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{background:rgba(12,15,21,.72);border:1px solid rgba(229,51,43,.5);border-radius:999px;padding:6px 14px;font-size:14px;backdrop-filter:blur(4px)}
+.chip b{color:var(--red2)}
+main{position:relative;margin-top:-64px;padding-bottom:36px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:linear-gradient(180deg,#1B2130,#141925);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.panel h2{margin:0 0 12px;font-size:18px;font-weight:700}
+label{display:block;font-size:14px;color:var(--mut);margin:0 0 6px}
+input,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--panel2);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:11px 14px;min-height:46px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.hint{font-size:13px;color:var(--mut);margin-top:8px}
+.list{margin-top:12px;max-height:520px;overflow:auto;border-top:1px solid var(--line)}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 10px;border:0;border-bottom:1px solid var(--line);cursor:pointer;border-radius:12px;background:none;color:inherit;font:inherit;text-align:left;width:100%}
+.it:hover{background:rgba(255,255,255,.04)}
+.it.on{background:rgba(229,51,43,.14);box-shadow:inset 0 0 0 1px rgba(229,51,43,.6)}
+.it .n{font-weight:700}
+.it .s{font-size:13px;color:var(--mut)}
+.it .p{font-weight:800;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.it .w{grid-column:1/-1;font-size:12.5px;color:var(--warn)}
+.it.hit .n{color:#fff}
+mark{background:rgba(229,51,43,.38);color:#fff;border-radius:4px;padding:0 2px}
+.empty{padding:22px 8px;color:var(--mut)}
+.res{position:sticky;top:12px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.seg3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg button{min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:var(--panel2);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:4px 6px}
+.seg button[aria-pressed=true]{background:#fff;color:#12151C;border-color:transparent}
+#pos button[aria-pressed=true]{color:#fff}
+.tg{display:flex;gap:10px;align-items:center;min-height:42px;font-size:15px;margin:0}
+.tg input{width:22px;height:22px;min-height:0;accent-color:var(--red)}
+.tg.off{opacity:.45}
+.tag{position:relative;overflow:hidden;margin-top:14px;padding:16px;border-radius:16px;background:linear-gradient(135deg,#252D3E,#11151D);border:1px solid rgba(229,51,43,.55)}
+.tag::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--red)}
+.scan{position:absolute;left:0;right:0;top:-30%;height:30%;background:linear-gradient(180deg,rgba(229,51,43,0),rgba(229,51,43,.22),rgba(229,51,43,0));pointer-events:none;opacity:0}
+.tag.go .scan{animation:scan .9s ease-out}
+@keyframes scan{0%{top:-30%;opacity:1}100%{top:110%;opacity:0}}
+.big{font-size:clamp(34px,5.2vw,52px);font-weight:800;line-height:1.05;color:#fff;letter-spacing:-.02em;white-space:nowrap}
+.unit{font-size:16px;color:var(--mut);font-weight:600}
+.sub{color:var(--mut);font-size:15px;margin-top:4px}
+.steps{margin:10px 0 0;padding:0;list-style:none;font-size:15px}
+.steps li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.12)}
+.steps li b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.law{font-size:13px;color:var(--mut);margin-top:10px;line-height:1.5}
+.warn{margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(255,178,122,.12);border:1px solid rgba(255,178,122,.45);color:#FFD9BD;font-size:14px}
+.btn{min-height:46px;border-radius:12px;border:0;background:linear-gradient(180deg,#F0483F,#C8211A);color:#fff;font:inherit;font-weight:800;padding:0 18px;cursor:pointer}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 14px}
+.tabs button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;padding:0 18px;cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;color:#12151C}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:13.5px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.rule b{display:block;margin-bottom:4px;color:var(--red2)}
+.rule .c{font-size:13px;color:var(--mut);margin-top:6px}
+footer{position:relative;overflow:hidden;border-top:1px solid rgba(229,51,43,.45);color:var(--mut);font-size:14px;min-height:170px}
+footer .in{position:relative;padding-block:26px 90px}
+footer b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#fff;color:#12151C;font-weight:700;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40}
+.toast.show{opacity:1}
+/* Robot KESO */
+.keso{position:fixed;right:max(14px,2vw);bottom:14px;z-index:25;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+.keso .bot{width:150px;height:170px;pointer-events:auto;cursor:pointer;border:0;background:none;padding:0;display:flex;align-items:flex-end;justify-content:center;animation:bob 3.2s ease-in-out infinite}
+.keso .bot img{max-width:100%;max-height:100%;display:block;transform-origin:50% 95%;filter:drop-shadow(0 12px 16px rgba(0,0,0,.55));transition:opacity .18s}
+.keso .bot.wave img{animation:hello .45s ease-in-out 4}
+.keso .bot.jump img{animation:hop .5s ease-out 2}
+.bubble{pointer-events:auto;max-width:260px;background:#fff;color:#12151C;border-radius:16px 16px 4px 16px;padding:10px 14px;font-size:14px;line-height:1.4;box-shadow:0 10px 28px rgba(0,0,0,.45);margin-bottom:110px;transition:opacity .25s,transform .25s}
+.bubble b{color:#C8211A}
+.bubble.hide{opacity:0;transform:translateY(6px);pointer-events:none}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes hello{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-26px)}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+#gate[hidden]{display:none}
+#gate{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:var(--bg);overflow:hidden}
+#gate .card{position:relative;width:min(440px,calc(100% - 32px));margin-bottom:22vh;background:rgba(18,22,30,.88);border:1px solid rgba(229,51,43,.55);border-radius:22px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+#gate .gbot{position:absolute;right:-165px;bottom:-30px;height:330px;width:auto;transform-origin:50% 95%;animation:sway 1.6s ease-in-out infinite;filter:drop-shadow(0 16px 22px rgba(0,0,0,.6));pointer-events:none}
+#gate h2{margin:16px 0 4px;font-size:26px;line-height:1.15;letter-spacing:-.01em}
+#gate p{margin:0 0 16px;color:var(--mut);font-size:15px}
+#gate .err{color:var(--warn);font-size:14px;min-height:20px;margin-top:8px}
+#gate .btn{width:100%;margin-top:12px}
+body.locked{overflow:hidden}
+body.locked .keso{display:none}
+@media(max-width:900px){.hero .hbot{display:none}.grid{grid-template-columns:minmax(0,1fr)}.res{position:static}.list{max-height:380px}}
+@media(max-width:600px){.f2{grid-template-columns:minmax(0,1fr)}.panel{padding:14px}table{font-size:13px}th,td{padding:7px 5px}.hero .shade{background:linear-gradient(180deg,rgba(12,15,21,.9) 0%,rgba(12,15,21,.55) 55%,rgba(12,15,21,.1) 100%)}.hero{min-height:360px}.keso .bot{width:78px;height:112px}.bubble{max-width:200px;font-size:13px;margin-bottom:76px}#gate .gbot{right:-8px;bottom:auto;top:-150px;height:170px}#gate .card{margin-top:120px}}
+@media(prefers-reduced-motion:reduce){.toast,.bubble{transition:none}.keso .bot,#gate .gbot,.hero .hbot,.keso .bot img{animation:none!important}.tag.go .scan{animation:none}}
+.sky .tw{transition:opacity .35s ease}
+.prov{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
+.prov button{min-height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(12,15,21,.7);color:var(--ink);font:inherit;font-weight:700;padding:0 18px;cursor:pointer;backdrop-filter:blur(4px)}
+.prov button[aria-checked=true]{background:var(--red);border-color:var(--red);color:#fff}
+.prov .soon{font-size:13px;color:var(--mut);padding-left:4px}
+.scroll{overflow-x:auto}td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#p-rule{margin-bottom:8px}
+</style>
+</head>
+<body class="locked">
+
+<div id="gate">
+  <svg class="sky" id="sky-gate" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <form class="card" id="gform" autocomplete="off">
+    <img class="gbot" id="gbot" src="/khunggiadat/keso_wave.png" alt="">
+    <div class="brand"><div class="mark"><img src="/khunggiadat/logo.png" alt="Avalue"></div><div><div class="nm">Avalue Việt Nam</div><div class="rl">KESO · Trợ lý tra cứu giá đất</div></div></div>
+    <h2>Tra cứu bảng giá đất 2026</h2>
+    <p>Bảng giá đất 2026 theo nghị quyết từng tỉnh: TP.HCM, Tây Ninh, Thanh Hóa. Các tỉnh khác đang cập nhật.</p>
+    <label for="pw">Mật khẩu truy cập</label>
+    <input id="pw" type="password" placeholder="Nhập mật khẩu" autocomplete="off">
+    <div class="err" id="perr"></div>
+    <button class="btn" type="submit">Vào tra cứu</button>
+  </form>
+</div>
+
+<header class="hero">
+  <svg class="sky" id="sky-hero" viewBox="0 0 1600 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="shade"></div>
+  <img class="hbot" src="/khunggiadat/keso_wave.png" alt="">
+  <div class="wrap in">
+    <div class="brand"><div class="mark"><img src="/khunggiadat/logo.png" alt="Avalue"></div><div><div class="nm">Avalue Việt Nam</div><div class="rl">KESO · Trợ lý tra cứu giá đất</div></div></div>
+    <h1 id="h1">Tra cứu bảng giá đất 2026</h1>
+    <p class="lede">Chọn tỉnh, gõ tên đường, chọn vị trí. KESO tính ngay đơn giá theo bảng giá đất kèm căn cứ.</p>
+    <div class="prov" id="prov" role="radiogroup" aria-label="Tỉnh, thành phố"></div>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <section class="panel" aria-labelledby="h-find">
+      <h2 id="h-find">Tìm tuyến đường</h2>
+      <div class="f2">
+        <div><label for="ward">Xã, phường, đặc khu</label><select id="ward"></select></div>
+        <div><label for="q">Tên đường, gõ không dấu được</label><input id="q" type="search" autocomplete="off" placeholder="vd: le loi"></div>
+      </div>
+      <label class="tg" style="margin-top:4px"><input type="checkbox" id="allp"> Tìm ở mọi tỉnh đã có dữ liệu</label>
+      <div class="hint" id="winfo"></div>
+      <div class="list" id="list" role="list"></div>
+    </section>
+
+    <section class="panel res" aria-labelledby="h-res">
+      <h2 id="h-res">Đơn giá theo vị trí</h2>
+      <div id="sel" class="sub">Chọn một tuyến đường.</div>
+      <div style="margin-top:12px"><label>Loại đất</label><div class="seg" id="kind"></div></div>
+      <div style="margin-top:12px" id="poswrap"><label>Vị trí</label><div class="seg" id="pos"></div><div class="hint" id="posh"></div></div>
+      <div id="opts"></div>
+      <div class="tag" id="tag">
+        <div class="scan"></div>
+        <div class="big" id="big">–</div>
+        <div class="sub" id="bigsub"></div>
+        <ul class="steps" id="steps"></ul>
+        <div class="law" id="law"></div>
+        <div id="warnbox"></div>
+      </div>
+      <div class="row"><button class="btn" id="copy" type="button">Sao chép kết quả</button></div>
+    </section>
+  </div>
+
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="panes"></div>
+</main>
+<footer>
+  <svg class="sky" id="sky-foot" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="wrap in"><b>Tra cứu bảng giá đất 2026</b> · Avalue Việt Nam · KESO<br>Kết quả để tham khảo nghiệp vụ, cần đối chiếu văn bản ban hành chính thức khi lập chứng thư.</div>
+</footer>
+
+<div class="keso" aria-live="polite">
+  <div class="bubble" id="bubble">Xin chào, tôi là <b>KESO</b>. Chọn tỉnh và gõ tên đường để bắt đầu nhé.</div>
+  <button class="bot" id="bot" type="button" aria-label="Robot KESO, bấm để ẩn hoặc hiện gợi ý"><img id="botimg" src="/khunggiadat/keso_wave.png" alt=""></button>
+  <div hidden><img src="/khunggiadat/keso_think.png" alt=""><img src="/khunggiadat/keso_jump.png" alt=""><img src="/khunggiadat/keso_point.png" alt=""></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+let RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+
+/* Skyline đêm */
+const SKY=[];
+function skyline(el,W,H,seed,o){
+  let s=seed;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  const g=o.ground,k=o.scale||1,P=[],lit=o.lit!==false;
+  P.push(`<defs><linearGradient id="s${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07090D"/><stop offset=".6" stop-color="#171C28"/><stop offset="1" stop-color="#3A2A30"/></linearGradient>
+  <radialGradient id="h${seed}" cx=".62" cy="${(g/H).toFixed(2)}" r=".6"><stop offset="0" stop-color="#E5332B" stop-opacity=".32"/><stop offset=".5" stop-color="#E5332B" stop-opacity=".08"/><stop offset="1" stop-color="#E5332B" stop-opacity="0"/></radialGradient>
+  <linearGradient id="t${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C3446"/><stop offset="1" stop-color="#10131A"/></linearGradient>
+  <linearGradient id="m${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232A39"/><stop offset="1" stop-color="#141822"/></linearGradient>
+  <linearGradient id="e${seed}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9CCD2" stop-opacity=".16"/><stop offset=".35" stop-color="#C9CCD2" stop-opacity="0"/></linearGradient>
+  <pattern id="pa${seed}" width="12" height="16" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="4" height="6" fill="#FFE9C9" opacity=".5"/></pattern>
+  <pattern id="pc${seed}" width="10" height="24" patternUnits="userSpaceOnUse"><rect x="0" y="6" width="10" height="2" fill="#FFE9C9" opacity=".35"/></pattern>
+  <linearGradient id="r${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A1F2B"/><stop offset="1" stop-color="#05060A"/></linearGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#s${seed})"/><rect width="${W}" height="${H}" fill="url(#h${seed})"/>`);
+  for(let i=0;i<70;i++)P.push(`<circle cx="${(rnd()*W)|0}" cy="${(rnd()*g*.5)|0}" r="${(rnd()*1.2+.3).toFixed(1)}" fill="#fff" opacity="${(rnd()*.5+.15).toFixed(2)}"/>`);
+  const win=(x,y)=>`<rect x="${x|0}" y="${y|0}" width="5" height="7" fill="${rnd()<.8?'#FFF0D6':'#D6E6FF'}" class="tw"/>`;
+  const L=[{f:'#1C2230',a:.16,b:.34,w0:44,w1:96,gap:2},{f:`url(#m${seed})`,a:.22,b:.5,w0:50,w1:104,gap:10},{f:`url(#t${seed})`,a:.26,b:.62,w0:58,w1:120,gap:26}];
+  L.forEach((l,li)=>{const c=[];let x=0;
+    while(x<W-l.w0){let w=l.w0+rnd()*(l.w1-l.w0);if(x+w>W)w=W-x;const h=(l.a+rnd()*(l.b-l.a))*g*k,y=g-h,t=rnd();
+      c.push(`<rect x="${x|0}" y="${y|0}" width="${w|0}" height="${h|0}" fill="${l.f}"/>`);
+      if(li>0&&t<.4)c.push(`<polygon points="${x|0},${y|0} ${(x+w)|0},${(y+h*.05)|0} ${(x+w)|0},${y|0} ${(x+w/2)|0},${(y-h*.1)|0}" fill="${l.f}"/>`);
+      else if(li>0&&t<.6)c.push(`<rect x="${(x+w/2-1.5)|0}" y="${(y-h*.14)|0}" width="3" height="${(h*.14)|0}" fill="#3A4050"/><circle cx="${(x+w/2)|0}" cy="${(y-h*.14)|0}" r="3" fill="#FF3B30" class="bc"/>`);
+      if(li>0){const r=rnd(),pat=r<.4?`pa${seed}`:r<.7?`pc${seed}`:null;
+        if(pat)c.push(`<rect x="${(x+5)|0}" y="${(y+10)|0}" width="${(w-10)|0}" height="${(h-14)|0}" fill="url(#${pat})" opacity="${li===2?.8:.4}"/>`);
+        c.push(`<rect x="${x|0}" y="${y|0}" width="${w|0}" height="${h|0}" fill="url(#e${seed})"/>`);
+        const n=!lit?0:li===2?7+((rnd()*9)|0):2+((rnd()*4)|0);
+        for(let j=0;j<n;j++)c.push(win(x+8+Math.floor(rnd()*Math.max(1,(w-18)/12))*12,y+14+Math.floor(rnd()*Math.max(1,(h-24)/16))*16));}
+      x+=w+l.gap*rnd();}
+    if(li===2){const lx=W*.63,lw=86,lh=g*.86*k,ly=g-lh;
+      c.push(`<polygon points="${lx},${g} ${lx+6},${ly+lh*.08} ${lx+lw/2},${ly} ${lx+lw-6},${ly+lh*.08} ${lx+lw},${g}" fill="url(#t${seed})"/><rect x="${lx+10}" y="${ly+lh*.14}" width="${lw-20}" height="${lh*.84}" fill="url(#pa${seed})" opacity=".8"/><polygon points="${lx+lw/2},${ly} ${lx+lw-6},${ly+lh*.08} ${lx+lw-6},${ly+lh*.2} ${lx+lw/2},${ly+lh*.12}" fill="#E5332B" opacity=".9"/><rect x="${lx+lw/2-1.5}" y="${ly-lh*.1}" width="3" height="${lh*.1}" fill="#4A5060"/><circle cx="${lx+lw/2}" cy="${ly-lh*.1}" r="4" fill="#FF3B30" class="bc"/>`);}
+    const body=c.join('');P.push(`<g class="ly"><g>${body}</g><g transform="translate(${W},0)">${body}</g></g>`);});
+  P.push(`<rect x="0" y="${g}" width="${W}" height="${H-g}" fill="url(#r${seed})"/><rect x="0" y="${g}" width="${W}" height="2" fill="#E5332B" opacity=".45"/>`);
+  for(let i=0;i<90;i++)P.push(`<rect x="${(rnd()*W)|0}" y="${(g+6+rnd()*(H-g-8))|0}" width="${(8+rnd()*46)|0}" height="2" fill="${rnd()<.55?'#E5332B':'#C9CCD2'}" opacity="${(.1+rnd()*.28).toFixed(2)}" class="rf"/>`);
+  const cars=[];if(o.cars!==false)for(let i=0;i<14;i++){const d=i%2?-1:1,w=16+rnd()*26;cars.push({x0:rnd()*W,v:d*(90+rnd()*120),w});P.push(`<rect class="car" y="${(g+3+(d>0?0:4))|0}" width="${w|0}" height="2.4" rx="1.2" fill="${d>0?'#FFF4DE':'#FF3B30'}" opacity=".9"/>`);}
+  el.innerHTML=P.join('');
+  const q=c=>[...el.querySelectorAll(c)];
+  const sk={el,W,layers:q('.ly'),sp:[9,18,32],cars:q('.car').map((e,i)=>Object.assign({e},cars[i])),lights:q('.tw').map((e,i)=>({e,p:1.2+((i*7919)%997)/997*3.4,ph:((i*104729)%1009)/1009,on:null})),bc:q('.bc'),rf:q('.rf'),vis:true,last:-1};
+  SKY.push(sk);paint(sk,0);
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>sk.vis=x.isIntersecting));io.observe(el);}
+}
+const hs=(a,b)=>{let h=(a*374761393+b*668265263)|0;h=(h^(h>>>13))*1274126177|0;return((h^(h>>>16))>>>0)/4294967296;};
+function paint(sk,t){
+  const sl=RM?0:1;
+  sk.layers.forEach((g,i)=>g.setAttribute('transform',`translate(${(-(sk.sp[i]*t*sl)%sk.W).toFixed(1)},0)`));
+  for(const c of sk.cars){const sp=sk.W+c.w*2;c.e.setAttribute('x',((((c.x0+c.v*t*sl)%sp)+sp)%sp-c.w).toFixed(1));}
+  const tb=Math.floor(t*10);if(tb===sk.last)return;sk.last=tb;
+  sk.lights.forEach((l,i)=>{const on=hs(i,Math.floor(t/l.p+l.ph))<.62;if(on!==l.on){l.on=on;l.e.style.opacity=on?1:.06;}});
+  sk.bc.forEach((e,i)=>e.style.opacity=(Math.floor(t*1.25+i*.37)%2)?.25:1);
+  sk.rf.forEach((e,i)=>e.style.opacity=(.08+.3*(.5+.5*Math.sin(t*2.1+i*1.3))).toFixed(2));
+}
+(function loop(){if(!document.hidden){const t=performance.now()/1000;for(const sk of SKY)if(sk.vis)paint(sk,t);}requestAnimationFrame(loop);})();
+skyline($('#sky-gate'),1600,900,7,{ground:780});
+skyline($('#sky-hero'),1600,520,11,{ground:470});
+skyline($('#sky-foot'),1600,300,23,{ground:270,scale:.6,lit:false});
+
+/* Robot KESO */
+let bubT,bubOff=false;
+function say(html,ms){const b=$('#bubble');b.innerHTML=html;if(!bubOff)b.classList.remove('hide');clearTimeout(bubT);if(ms)bubT=setTimeout(()=>b.classList.add('hide'),ms);}
+const POSE={wave:'/khunggiadat/keso_wave.png',think:'/khunggiadat/keso_think.png',jump:'/khunggiadat/keso_jump.png',point:'/khunggiadat/keso_point.png'};let poseT;
+function pose(p,back){const i=$('#botimg');if(!i.src.endsWith(POSE[p]))i.src=POSE[p];clearTimeout(poseT);if(back)poseT=setTimeout(()=>{i.src=POSE.wave;},back);}
+function anim(c){const b=$('#bot');b.classList.remove('wave','jump');void b.offsetWidth;b.classList.add(c);}
+function wave(){pose('wave');anim('wave');}
+$('#bot').addEventListener('click',()=>{bubOff=!bubOff;$('#bubble').classList.toggle('hide',bubOff);if(!bubOff)wave();});
+
+/* Cổng mật khẩu */
+const KEY='keso2026';
+function unlock(){document.body.classList.remove('locked');$('#gate').hidden=true;try{localStorage.setItem('avl_gd_ok','1')}catch(e){}wave();}
+try{if(localStorage.getItem('avl_gd_ok')==='1')unlock();}catch(e){}
+$('#gform').addEventListener('submit',e=>{e.preventDefault();if(fold($('#pw').value).replace(/ /g,'')===KEY)unlock();else{$('#perr').textContent='Mật khẩu chưa đúng. Liên hệ Avalue để nhận mật khẩu.';}});
+const vn=n=>Math.round(n).toLocaleString('vi-VN');
+const tr=n=>{const t=n/1e6;return (t>=100?t.toFixed(1):t>=1?t.toFixed(2):t.toFixed(3)).replace('.',',').replace(/,?0+$/,'')+' triệu';};
+const PC=['var(--v1)','var(--v2)','var(--v3)','var(--v4)','#9B6BD6'];
+const NNK=['CHN','CLN','NTS','RSX'];
+const NNL={CHN:'Đất trồng cây hằng năm',CLN:'Đất trồng cây lâu năm',NTS:'Đất nuôi trồng thủy sản',RSX:'Đất rừng sản xuất'};
+const sel=(id,opts)=>`<select id="${id}">`+opts.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('')+'</select>';
+const fld=(id,lab,opts)=>`<div style="margin-top:10px"><label for="${id}">${esc(lab)}</label>${sel(id,opts)}</div>`;
+
+/* Quy tắc từng tỉnh */
+const CFG={
+ hcm:{label:'TP.HCM',file:'/khunggiadat/p_hcm.json',
+  kinds:[['o','Đất ở'],['tm','TMDV'],['sx','SXKD']],
+  pos:[['VT1','Mặt tiền đường có tên trong bảng giá.'],['VT2','Hẻm rộng từ 5m trở lên, đo ở chỗ hẹp nhất phải đi qua.'],['VT3','Hẻm rộng từ 3m đến dưới 5m.'],['VT4','Các vị trí còn lại, ví dụ hẻm dưới 3m.']],
+  opts:()=>`<label class="tg"><input type="checkbox" id="o_deep"> Độ sâu theo tim hẻm từ 100m (−10%)</label><label class="tg"><input type="checkbox" id="o_dirt"> Hẻm đất (× 80%)</label>`+
+   fld('o_sp','Trường hợp đặc biệt (Phụ lục I mục 6)',[['','Không có'],['1.1|1.1|6.6','Mục 6.6 · Tiếp giáp 2 mặt tiền trở lên: 110%'],['0.7|0.7|6.7','Mục 6.7 · Hai bên dạ cầu: 70%'],['0.7|0.7|6.8','Mục 6.8 · Hai bên, dưới chân cầu vượt: 70%'],['0.7|0.7|6.9','Mục 6.9 · Hành lang điện cao thế: 70%'],['0.7|0.7|6.10','Mục 6.10 · Đường nhánh lên cầu vượt: 70%'],['0.7|0.7|6.11','Mục 6.11 · Cách lề đường bởi kênh, rạch: 70%'],['0.8|0.8|6.1 điểm a','Mục 6.1a · Phần khuất từ 15m² của thửa không cân đối: 80%'],['0.8|0.6|6.1 điểm b','Mục 6.1b · Thửa dài phần S2 (đất ở 80%; TMDV, SXKD 60%)'],['0.7|0.4|6.1 điểm b','Mục 6.1b · Thửa dài phần S3 (đất ở 70%; TMDV, SXKD 40%)']]),
+  calc(r,k,p){const b={o:r[4],tm:r[5],sx:r[6]}[k];if(b==null)return null;let v=b;const s=[[`${KL(k)} VT1 (bảng giá)`,v]],law=['bảng giá đất, Điều 4 khoản 2 và Điều 6 (vị trí)'];
+   if(p>1){const f=[1,.5,.4,.32][p-1];v*=f;s.push([`Vị trí ${p}: ${Math.round(f*100)}% VT1`,v]);}
+   if(p>1&&chk('o_deep')){v*=.9;s.push(['Độ sâu từ 100m: −10%',v]);law.push('Phụ lục I mục 4');}
+   if(p>1&&chk('o_dirt')){v*=.8;s.push(['Hẻm đất: × 80%',v]);law.push('Phụ lục I mục 5');}
+   const sp=val('o_sp');if(sp){const [a,c,m]=sp.split('|');const f=+(k==='o'?a:c);v*=f;s.push([`Phụ lục I mục ${m}: × ${Math.round(f*100)}%`,v]);law.push('Phụ lục I mục '+m);}
+   return {v,s,law};},
+  posOn:()=>true,
+  rules:[['Vị trí 1','Ít nhất một mặt giáp đường có tên trong bảng giá. 100% giá trong bảng.','Điều 4 khoản 2 điểm a'],['Vị trí 2, 3, 4','Hẻm từ 5m trở lên: 50%. Hẻm từ 3m đến dưới 5m: 40%. Còn lại: 32% giá VT1.','Điều 4 khoản 2 điểm b; Điều 6'],['Đo chiều rộng hẻm','Lấy chiều rộng nhỏ nhất của hẻm phải đi qua để vào tới thửa đất.','Phụ lục I mục 3'],['Độ sâu từ 100m','Đo theo tim các hẻm, từ mép trong lề đường đến thửa đất. Từ 100m trở lên giảm 10%.','Phụ lục I mục 4'],['Hẻm đất','80% hẻm trải đá, nhựa, bê tông, xi măng.','Phụ lục I mục 5'],['Thửa dài','Đất ở: trong 5 lần chiều rộng 100%, trên 5 đến 8 lần 80%, trên 8 lần 70%. TMDV, SXKD: 2 lần 100%, đến 4 lần 60%, trên 4 lần 40%.','Phụ lục I mục 6.1'],['Nhiều mặt tiền','Theo đường có giá cao nhất; giáp 2 mặt tiền trở lên: 110%.','Phụ lục I mục 6.2, 6.6'],['Cầu, điện cao thế, kênh rạch','Dạ cầu, chân cầu vượt, nhánh lên cầu, hành lang điện cao thế, cách lề đường bởi kênh rạch: 70%.','Phụ lục I mục 6.7 đến 6.11']]},
+ tn:{label:'Tây Ninh',file:'/khunggiadat/p_tn.json',
+  kinds:[['o','Đất ở'],['tm','TMDV'],['sx','SXKD'],['CHN','Cây hằng năm'],['CLN','Cây lâu năm'],['NTS','Thủy sản'],['RSX','Rừng SX']],
+  pos:[['VT1','Trong 50m đầu tiếp giáp đường, hoặc cùng chủ với thửa tiếp giáp.'],['VT2','Trong 50m đầu, không tiếp giáp đường, không cùng chủ: 70% VT1.'],['VT3','Sau mét 50 đến mét 100: 40% VT1 (Quốc lộ, tuyến tránh, đường tỉnh); đường khác áp mức tối thiểu.'],['VT4','Sau mét 100 đến mét 200: 10% VT1 (Quốc lộ, tuyến tránh, đường tỉnh); đường khác áp mức tối thiểu.'],['VT5','Các vị trí còn lại: mức giá tối thiểu (Phần III).']],
+  posOn:r=>r[10]!=='min',
+  opts:r=>{const m=minList(r[0]);return m.length>1?fld('o_min','Mức tối thiểu áp dụng (Phần III của xã, phường)',m.map((x,i)=>[String(i),`${x[1]}: ${vn(x[2])} đ/m²`])):'';},
+  base(r,k){if(k==='o')return r[4];if(k==='tm')return r[4]!=null?r[4]*.8:null;if(k==='sx')return r[4]!=null?r[4]*.7:null;const i=NNK.indexOf(k);return r[7]?r[7][i]:null;},
+  minOf(wi,k){const m=minList(wi);if(!m.length)return null;let x=m[+(val('o_min')||0)]||m[0];if(this.base(x[0],k)==null)x=m.find(y=>this.base(y[0],k)!=null)||x;return this.base(x[0],k);},
+  calc(r,k,p){const b=this.base(r,k);if(b==null)return null;let v=b;const s=[],law=['Điều 2 (vị trí)'];
+   if(k==='tm'){s.push(['Đất ở VT1 (bảng giá)',r[4]]);s.push(['TMDV = 80% giá đất ở',v]);law.push('Điều 3 khoản 8 điểm b');}
+   else if(k==='sx'){s.push(['Đất ở VT1 (bảng giá)',r[4]]);s.push(['SXKD = 70% giá đất ở',v]);law.push('Điều 3 khoản 8 điểm b');}
+   else s.push([`${KL(k)} VT1 (bảng giá)`,v]);
+   if(r[10]==='min'){s.push(['Dòng này là mức giá tối thiểu (Phần III, VT5)',v]);return {v,s,law};}
+   const ql=r[10]==='ql',mn=this.minOf(r[0],k);
+   if(p===5){if(mn==null)return null;v=mn;s.push(['VT5: mức giá tối thiểu của xã, phường',v]);return {v,s,law};}
+   if(p===2){v*=.7;s.push(['Vị trí 2: 70% VT1',v]);}
+   if(p===3||p===4){if(ql){const f=p===3?.4:.1;v*=f;s.push([`Vị trí ${p}: ${f*100}% VT1 (Quốc lộ, đường tỉnh)`,v]);}else{if(mn==null)return null;v=mn;s.push([`Vị trí ${p} đường khác: mức giá tối thiểu`,v]);}}
+   if(p>1&&mn!=null&&v<mn){v=mn;s.push(['Thấp hơn VT5 nên áp mức tối thiểu',v]);}
+   return {v,s,law};},
+  rules:[['Vị trí 1','Thửa trong phạm vi 50m đầu tiếp giáp đường, hoặc không tiếp giáp nhưng cùng chủ sử dụng với thửa tiếp giáp: 100% giá Phần I, II.','Điều 2 khoản 1'],['Vị trí 2','Trong 50m đầu, không tiếp giáp đường và không cùng chủ: 70%.','Điều 2 khoản 1'],['Vị trí 3, 4','Sau mét 50 đến 100: 40%; sau mét 100 đến 200: 10%. Chỉ áp cho Quốc lộ, tuyến tránh, đường tỉnh; đường còn lại áp mức giá tối thiểu.','Điều 2 khoản 1'],['Vị trí 5','Các thửa còn lại áp giá Phần III (mức tối thiểu). VT2, 3, 4 tính ra thấp hơn VT5 thì áp mức tối thiểu.','Điều 2 khoản 1'],['TMDV, SXKD','TMDV = 80% giá đất ở cùng vị trí; cơ sở SXKD phi nông nghiệp = 70%; khoáng sản = 100%.','Điều 3 khoản 8 điểm b'],['Nhiều vị trí','Ưu tiên vị trí tiếp giáp đường giao thông; ngoài ra lấy vị trí có giá cao nhất. Tại giao điểm xác định theo tim đường hoặc tâm điểm, không lấy trung bình cộng.','Điều 3 khoản 2, 3, 4'],['Đất ở thấp hơn đất nông nghiệp','Tính bằng giá đất nông nghiệp.','Điều 3 khoản 6'],['Đất nông nghiệp khác','Chăn nuôi tập trung theo cây lâu năm; rừng phòng hộ, đặc dụng theo rừng sản xuất; còn lại theo cây hằng năm cùng vị trí.','Điều 3 khoản 8 điểm a']]},
+ th:{label:'Thanh Hóa',file:'/khunggiadat/p_th.json',
+  kinds:[['o','Đất ở'],['tm','TMDV'],['sx','SXKD']],
+  pos:[['VT1','Ít nhất một mặt giáp đường, đoạn đường có trong bảng giá.'],['VT2','Đường chưa có trong bảng giá, mặt cắt nhỏ nhất từ 3,0m: hệ số 0,8.'],['VT3','Mặt cắt từ 2,0m đến dưới 3,0m: hệ số 0,6.'],['VT4','Mặt cắt dưới 2,0m: hệ số 0,4.']],
+  posOn:()=>true,
+  opts:()=>fld('o_dep','Chiều sâu từ đầu đường (áp cho VT2, 3, 4)',[['1','Đến 50m: × 1,0'],['0.8','Trên 50m đến 100m: × 0,8'],['0.6','Trên 100m đến 150m: × 0,6'],['0.4','Trên 150m: × 0,4']])+
+   fld('o_lop','Phân lớp chiều sâu thửa (TMDV, SXKD)',[['1','Lớp 1: đến 30m × 1,0'],['0.8','Lớp 2: trên 30m đến 60m × 0,8'],['0.6','Lớp 3: trên 60m đến 100m × 0,6'],['0.4','Lớp 4: trên 100m × 0,4']])+
+   fld('o_sp','Trường hợp đặc biệt (Điều 1 mục 4.2)',[['','Không có'],['1.2|ngã ba, ngã tư tiếp giáp 2 đường trở lên|4.2 điểm c','Ngã ba, ngã tư: × 1,2 đường giá cao nhất'],['1.1|tiếp giáp 2 đường (mặt tiền, mặt sau)|4.2 điểm c','Tiếp giáp 2 đường: × 1,1'],['1.2|đường nội bộ KDC mặt cắt lớn hơn trục chính|4.2 điểm k','Đường nội bộ KDC mặt cắt lớn hơn trục chính: × 1,2'],['0.8|đường nhánh KDC mặt cắt nhỏ hơn trục chính|4.2 điểm k','Đường nhánh KDC mặt cắt nhỏ hơn: × 0,8']]),
+  calc(r,k,p){const b={o:r[4],tm:r[5],sx:r[6]}[k];if(b==null)return null;let v=b;const s=[[`${KL(k)} VT1 (bảng giá)`,v]],law=['Điều 1 mục 2.2 (vị trí)'];let red=false;
+   if(p>1){const f=[1,.8,.6,.4][p-1];v*=f;s.push([`Vị trí ${p}: × ${String(f).replace('.',',')}`,v]);
+     const d=+(val('o_dep')||1);if(d<1){v*=d;red=true;s.push([`Chiều sâu: × ${String(d).replace('.',',')}`,v]);law.push('mục 4.2 điểm d');}}
+   if(k!=='o'){const l=+(val('o_lop')||1);if(l<1){v*=l;red=true;s.push([`Phân lớp chiều sâu: × ${String(l).replace('.',',')}`,v]);law.push('mục 4.2 điểm đ');}}
+   if(red){const mn=minKind(r[0],k);if(mn!=null&&v<mn){v=mn;s.push(['Không thấp hơn giá thấp nhất của xã, phường',v]);law.push('mục 4.2 điểm e');}}
+   const sp=val('o_sp');if(sp){const [f,t,m]=sp.split('|');v*=+f;s.push([`${t[0].toUpperCase()+t.slice(1)}: × ${f.replace('.',',')}`,v]);law.push('mục '+m);}
+   return {v,s,law};},
+  rules:[['Vị trí 1','Thửa có ít nhất một mặt giáp đường, đoạn đường có trong bảng giá: 100%.','Điều 1 mục 2.2 điểm a'],['Vị trí 2, 3, 4','Giáp đường chưa có trong bảng giá, theo mặt cắt nhỏ nhất tới thửa: từ 3m hệ số 0,8; từ 2m đến dưới 3m hệ số 0,6; dưới 2m hệ số 0,4.','Điều 1 mục 2.2 điểm b, c, d'],['Chiều sâu VT2, 3, 4','Đến 50m × 1,0; trên 50m đến 100m × 0,8; trên 100m đến 150m × 0,6; trên 150m × 0,4.','Mục 4.2 điểm d'],['Phân lớp TMDV, SXKD','Lớp 1 đến 30m × 1,0; lớp 2 đến 60m × 0,8; lớp 3 đến 100m × 0,6; lớp 4 trên 100m × 0,4.','Mục 4.2 điểm đ'],['Giá sàn','Sau khi giảm theo chiều sâu, phân lớp mà thấp hơn mức giá thấp nhất của xã, phường trong bảng giá thì lấy mức thấp nhất đó.','Mục 4.2 điểm e'],['Nhiều mặt tiếp giáp','Ngã ba, ngã tư tiếp giáp 2 đường trở lên × 1,2 đường giá cao nhất; tiếp giáp 2 đường (mặt tiền và mặt sau) × 1,1.','Mục 4.2 điểm c'],['Đường nội bộ KDC chưa có giá','Mặt cắt lớn hơn trục chính × 1,2; bằng × 1,0; nhỏ hơn × 0,8.','Mục 4.2 điểm k'],['Đất nông nghiệp','Cây hằng năm, cây lâu năm, rừng SX, thủy sản: 2 vị trí theo từng xã, phường (Phụ lục I–IV); làm muối 1 vị trí (Phụ lục V). Rừng phòng hộ, đặc dụng tính như rừng sản xuất.','Điều 1 mục 1, 3']]},
+ nb:{label:'Ninh Bình',file:'/khunggiadat/p_nb.json',
+  kinds:[['o','Đất ở'],['tm','TMDV'],['sx','SXKD']],
+  pos:[['VT1','Thửa có ít nhất một cạnh giáp đường (phố, ngõ) có tên trong bảng giá.'],['VT2','Đô thị: ngõ có mặt cắt nhỏ nhất từ 3,5m. Nông thôn, TMDV, SXKD: đường, ngõ từ 5m.'],['VT3','Đô thị: ngõ từ 2m đến dưới 3,5m. Nông thôn, TMDV, SXKD: đường, ngõ dưới 5m.'],['VT4','Chỉ có ở đất ở đô thị: ngõ dưới 2m.']],
+  posOn:()=>true,
+  opts:()=>`<label class="tg"><input type="checkbox" id="o_down"> Nối đường chính qua đường gom, hoặc phần thửa bị chắn: lùi 1 vị trí</label>`+
+   fld('o_lop','Phân lớp chiều sâu thửa (TMDV, SXKD tại VT1, VT2)',[['1','Lớp 1: đến 50m'],['2','Lớp 2: trên 50m đến 100m'],['3','Lớp 3: phần còn lại']]),
+  calc(r,k,p){const A=(r[11]||[[],[],[]])[{o:0,tm:1,sx:2}[k]]||[];if(!A.some(v=>v!=null))return null;const law=['Điều 4 khoản 2 (vị trí)'],s=[];
+   let q=p;if(chk('o_down')){q=p+1;law.push('Điều 3 khoản 2 điểm d, đ');}
+   const lop=k!=='o'?+(val('o_lop')||1):1;
+   if(lop>1&&q<=2){const q2=Math.min(q+lop-1,3);if(q===2&&lop===3){} law.push('Điều 4 khoản 2 điểm c');
+     if(A[q2-1]==null)return {none:`Bảng giá không ghi giá vị trí ${q2} cho dòng này.`};
+     s.push([`${KL(k)} VT${q} (bảng giá)`,A[q-1]]);s.push([`Lớp ${q===2?Math.min(lop,2):lop}: lấy giá VT${q2}`,A[q2-1]]);return {v:A[q2-1],s,law};}
+   if(A[q-1]==null){return {none:A.filter(v=>v!=null).length===1?`Dòng này chỉ ghi một mức giá (VT1). Ngõ, hẻm của tuyến được ghi thành dòng riêng trong bảng giá, hãy tìm theo tên ngõ.`:`Bảng giá không có vị trí ${q} cho loại đất này.`};}
+   s.push([`${KL(k)} VT${q} (bảng giá)`,A[q-1]]);if(q!==p)s.unshift([`Vị trí theo thực địa: VT${p}, lùi 1 vị trí`,A[q-1]]);
+   return {v:A[q-1],s,law};},
+  rules:[['Vị trí 1','Thửa có ít nhất một cạnh giáp đường (phố, ngõ) có tên trong bảng giá.','Điều 4 khoản 2'],['Đất ở đô thị: 4 vị trí','VT2 ngõ mặt cắt nhỏ nhất từ 3,5m; VT3 từ 2m đến dưới 3,5m; VT4 dưới 2m. Giá từng vị trí ghi sẵn trong Phụ lục I.','Điều 4 khoản 2 điểm a'],['Đất ở nông thôn: 3 vị trí','VT2 đường, ngõ từ 5m; VT3 dưới 5m. Giá ghi sẵn trong Phụ lục II.','Điều 4 khoản 2 điểm b'],['TMDV, SXKD: 3 vị trí và phân lớp','Như đất ở nông thôn. Thửa VT1 sâu quá 50m: lớp 2 (50–100m) lấy giá VT2, lớp 3 lấy giá VT3. Thửa VT2 sâu quá 50m: lớp 2 lấy giá VT3. VT3 không phân lớp.','Điều 4 khoản 2 điểm c'],['Ngõ nối nhiều đường','Áp theo đường, phố gần nhất; khoảng cách bằng nhau thì lấy đường giá cao nhất.','Điều 4 khoản 2'],['Đường gom, phần bị chắn','Thửa nối đường chính bằng đường gom, hoặc phần diện tích bị thửa khác chắn: lùi 1 vị trí.','Điều 3 khoản 2 điểm d, đ'],['Giáp ranh','Khu vực giáp ranh 200m, chia bậc khoảng 20m, mỗi bậc chênh 10% phần chênh lệch giá hai khu vực.','Điều 3 khoản 2 điểm g'],['Đất phi nông nghiệp khác','Công cộng có kinh doanh, công trình sự nghiệp, nghĩa trang theo TMDV; tôn giáo, trụ sở cơ quan, công cộng không kinh doanh theo đất ở; phi nông nghiệp khác theo SXKD cùng vị trí.','Điều 6 khoản 8 đến 15']]},
+ bn:{label:'Bắc Ninh',file:'/khunggiadat/p_bn.json',
+  kinds:[['o','Đất ở'],['tm','TMDV'],['sx','SXKD']],
+  pos:[['VT1','Đô thị, trục đường: tiếp giáp mặt đường. Nông thôn: mặt tiền trục đường, trung tâm xã. TMDV, SXKD thửa sâu: đến 50m.'],['VT2','Ngõ, đường nhánh rộng từ 5m, sâu dưới 100m (đất ở). Thửa sâu TMDV, SXKD: trên 50m đến 100m. Nông thôn: tiếp giáp thửa VT1.'],['VT3','Ngõ, đường nhánh rộng từ 5m, sâu trên 100m. Thửa sâu: trên 100m đến 150m. Nông thôn: các vị trí còn lại.'],['VT4','Các thửa còn lại (đô thị). Thửa sâu: phần diện tích còn lại. Nông thôn không có VT4.']],
+  posOn:()=>true,
+  opts:()=>fld('o_sp','Điều chỉnh theo mặt tiếp giáp (Điều 5 khoản 12)',[['','Không có'],['1.1|Hai mặt đường, hoặc một mặt đường một mặt thoáng|12 điểm a','Hai mặt đường / một mặt đường một mặt thoáng: +10%'],['1.15|Hai mặt đường một mặt thoáng, ba mặt đường, hoặc một mặt đường hai mặt thoáng|12 điểm b','Ba mặt đường / hai đường một thoáng / một đường hai thoáng: +15%'],['1.2|Bốn mặt đường, ba đường một thoáng, hai đường hai thoáng, hoặc một đường ba thoáng|12 điểm c','Bốn mặt đường và tương đương: +20%'],['1.05|Một mặt đường một mặt thoáng so với lô một mặt đường|12 điểm d','Một mặt đường một mặt thoáng: +5%'],['0.9|Giáp hoặc đối diện nghĩa trang, bãi rác, khu xử lý chất thải, chăn nuôi tập trung|12 điểm đ','Giáp nghĩa trang, bãi rác…: −10%']]),
+  calc(r,k,p){const A=(r[11]||[[],[],[]])[{o:0,tm:1,sx:2}[k]]||[];if(!A.length||A[0]==null)return null;const law=[],s=[];let v;
+   if(r[10]==='r'){if(p>3)return {none:'Đất nông thôn chỉ có 3 vị trí trong mỗi khu vực.'};v=A[p-1];if(v==null)return {none:`Bảng giá không có vị trí ${p}.`};s.push([`${KL(k)} ${r[1].replace(' – đất nông thôn','')}, VT${p} (bảng giá)`,v]);law.push('Điều 3 khoản 6; Điều 4 khoản 3');}
+   else if(A[p-1]!=null){v=A[p-1];s.push([`${KL(k)} VT${p} (bảng giá)`,v]);law.push(k==='o'?'Điều 3 khoản 4':'Điều 3 khoản 4, 5');}
+   else if(A.filter(x=>x!=null).length===1){const f=[1,.8,.6,.4][p-1];s.push([`${KL(k)} VT1 (bảng giá)`,A[0]]);v=A[0]*f;s.push([`Bảng chỉ quy định VT1: VT${p} = ${f*100}% VT1`,v]);law.push('Điều 5 khoản 13');}
+   else return {none:`Bảng giá không ghi vị trí ${p} cho dòng này.`};
+   const sp=val('o_sp');if(sp){const [f,t,m]=sp.split('|');v*=+f;s.push([`${t}: × ${String(Math.round(f*100))}%`,v]);law.push('Điều 5 khoản '+m);}
+   return {v,s,law};},
+  rules:[['Đô thị, trục đường lớn: tối đa 4 vị trí','VT1 tiếp giáp mặt đường. VT2 ngõ, đường nhánh rộng từ 5m, sâu dưới 100m. VT3 ngõ rộng từ 5m, sâu trên 100m. VT4 các thửa còn lại.','Điều 3 khoản 4; Điều 4 khoản 2'],['Bảng chỉ ghi VT1','VT2 = 80%, VT3 = 60%, VT4 = 40% giá VT1.','Điều 5 khoản 13'],['TMDV, SXKD thửa sâu','VT1 đến 50m; VT2 trên 50m đến 100m; VT3 trên 100m đến 150m; VT4 phần còn lại.','Điều 3 khoản 5'],['Nông thôn: 3 khu vực × 3 vị trí','Khu vực 1 trung tâm xã, ven trục giao thông, gần UBND, trường, chợ, KCN; khu vực 2 ven đường liên thôn; khu vực 3 còn lại. Mỗi khu vực VT1 mặt tiền, VT2 tiếp giáp VT1, VT3 còn lại.','Điều 3 khoản 6; Điều 4 khoản 3'],['Nhiều mặt tiếp giáp','Hai mặt đường hoặc một đường một thoáng +10%; ba mặt và tương đương +15%; bốn mặt và tương đương +20%; một đường một thoáng +5% so với lô một mặt đường.','Điều 5 khoản 12 điểm a–d'],['Giáp nghĩa trang, bãi rác','Giảm 10% so với giá đất tại đường giao thông cùng vị trí.','Điều 5 khoản 12 điểm đ'],['Thửa giáp nhiều đường, nhiều ngõ','Lấy hướng có giá cao nhất; ngõ thông nhiều ngõ giá khác nhau áp vị trí có giá cao nhất.','Điều 3 khoản 4 điểm b, c, d'],['Đất phi nông nghiệp khác','Trụ sở, công trình sự nghiệp, tôn giáo, công cộng không kinh doanh theo TMDV; công cộng có kinh doanh, khoáng sản theo SXKD; nghĩa trang, nhà tang lễ bằng 50% đất ở cùng vị trí.','Điều 6']]}
+};
+const PIDS=Object.keys(CFG);
+function KL(k){for(const c of PIDS)for(const [a,b] of CFG[c].kinds)if(a===k)return k==='tm'?'TMDV':k==='sx'?'SXKD':k==='o'?'Đất ở':NNL[k];return k;}
+const chk=id=>{const e=document.getElementById(id);return !!(e&&e.checked);};
+const val=id=>{const e=document.getElementById(id);return e?e.value:'';};
+
+/* Trạng thái */
+const CACHE={};let pid='hcm',P=null,cur=null,kind='o',pos=1,lastList=[];
+const st={p:'hcm',ward:{},q:''};
+try{Object.assign(st,JSON.parse(localStorage.getItem('avl_gd3')||'{}'));}catch(e){}
+if(!CFG[st.p])st.p='hcm';
+function save(){try{localStorage.setItem('avl_gd3',JSON.stringify(st))}catch(e){}}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600)}
+
+async function load(id){
+  if(CACHE[id])return CACHE[id];
+  const d=await fetch(CFG[id].file).then(r=>{if(!r.ok)throw 0;return r.json();});
+  d.id=id;d.fold=d.rows.map(r=>fold(r[1]+' '+(r[2]||'')+' '+(d.groups[r[3]]||'')));d.nfold=d.rows.map(r=>fold(r[1]));
+  d.min={};d.minK={};
+  d.rows.forEach((r,i)=>{if(r[10]==='min')(d.min[r[0]]=d.min[r[0]]||[]).push([r,r[1]+(r[2]?' · '+r[2]:''),r[4]!=null?r[4]:(r[7]?r[7][0]:0)]);
+    for(const [k,j] of [['o',4],['tm',5],['sx',6]]){const v=r[j];if(v){const m=d.minK[r[0]]||(d.minK[r[0]]={});if(m[k]==null||v<m[k])m[k]=v;}}});
+  CACHE[id]=d;return d;
+}
+const minList=wi=>(P&&P.min[wi])||[];
+const minKind=(wi,k)=>P&&P.minK[wi]?P.minK[wi][k]:null;
+
+/* Chọn tỉnh */
+$('#prov').innerHTML=PIDS.map(id=>`<button type="button" role="radio" data-p="${id}">${esc(CFG[id].label)}</button>`).join('')+'<span class="soon">Tỉnh khác: đang cập nhật</span>';
+$('#prov').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.p!==pid)setProv(b.dataset.p,true);});
+async function setProv(id,talk){
+  pid=id;st.p=id;save();
+  document.querySelectorAll('#prov button').forEach(b=>b.setAttribute('aria-checked',b.dataset.p===id));
+  $('#list').innerHTML='<div class="empty">Đang tải dữ liệu '+esc(CFG[id].label)+'…</div>';pose('think');
+  try{P=await load(id);}catch(e){$('#list').innerHTML='<div class="empty">Không tải được dữ liệu. Tải lại trang.</div>';return;}
+  cur=null;kind='o';pos=1;
+  $('#h1').textContent=`Tra cứu giá đất ${P.short} 2026`;
+  const nf=P.rows.filter(r=>r[9]).length;
+  $('#chips').innerHTML=`<span class="chip"><b>${P.wards.length}</b> xã, phường</span><span class="chip"><b>${P.rows.length.toLocaleString('vi-VN')}</b> dòng giá</span><span class="chip"><b>${esc(P.nq)}</b></span><span class="chip">Hiệu lực <b>${esc(P.date)}</b></span>`;
+  wardOpts();renderKinds();renderTabs();renderList();
+  if(lastList.length)pick(lastList[0][1],false);else calc();
+  pose('wave');
+  if(talk)say(`Đã chuyển sang <b>${esc(P.short)}</b>: ${P.wards.length} xã, phường, ${P.rows.length.toLocaleString('vi-VN')} dòng giá.`,6000);
+}
+function wardOpts(){
+  const W=P.wards,cw=st.ward[pid]??-1;
+  const regs=[...new Set(W.map(w=>w[2]).filter(Boolean))];
+  const opt=ids=>ids.sort((a,b)=>W[a][0].localeCompare(W[b][0],'vi')).map(i=>`<option value="${i}">${esc(W[i][0])}</option>`).join('');
+  const all=W.map((w,i)=>i);
+  $('#ward').innerHTML=`<option value="-1">Tất cả ${W.length} xã, phường</option>`+(regs.length>1?regs.map(g=>`<optgroup label="${esc(g)}">${opt(all.filter(i=>W[i][2]===g))}</optgroup>`).join(''):opt(all));
+  $('#ward').value=String(cw);if($('#ward').value!==String(cw)){st.ward[pid]=-1;$('#ward').value='-1';}
+}
+function renderKinds(){
+  const K=CFG[pid].kinds;$('#kind').style.gridTemplateColumns=`repeat(${Math.min(K.length,4)},minmax(0,1fr))`;
+  $('#kind').innerHTML=K.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===kind}">${esc(l)}</button>`).join('');
+  const Q=CFG[pid].pos;$('#pos').style.gridTemplateColumns=`repeat(${Q.length},minmax(0,1fr))`;
+  $('#pos').innerHTML=Q.map((x,i)=>`<button type="button" data-p="${i+1}" aria-pressed="${i+1===pos}">${x[0]}</button>`).join('');
+}
+
+/* Tìm kiếm */
+function find(D,wi,q){
+  const out=[],tk=q?q.split(' '):[];
+  for(let i=0;i<D.rows.length;i++){const r=D.rows[i];
+    if(wi>=0&&r[0]!==wi)continue;
+    if(q&&!tk.every(t=>D.fold[i].includes(t)))continue;
+    let sc=0;if(q){const nf=D.nfold[i];sc=nf===q?0:nf.startsWith(q)?1:(' '+nf+' ').includes(' '+q+' ')?2:tk.every(t=>(' '+nf+' ').includes(' '+t+' '))?3:tk.every(t=>nf.includes(t))?4:5;}
+    out.push([sc,D.id,i]);}
+  return out;
+}
+const fc=c=>{const x=c.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();return x.length===1&&/[a-z0-9]/.test(x)?x:' ';};
+function hl(text,q){
+  const ch=[...String(text||'')];if(!q)return esc(text);
+  const f=ch.map(fc).join(''),m=new Array(ch.length).fill(false);
+  for(const t of q.split(' ')){if(!t)continue;let p=f.indexOf(t);while(p>=0){if(p===0||f[p-1]===' ')for(let j=p;j<p+t.length;j++)m[j]=true;p=f.indexOf(t,p+1);}}
+  let o='',on=false;ch.forEach((c,i)=>{if(m[i]&&!on){o+='<mark>';on=true}if(!m[i]&&on){o+='</mark>';on=false}o+=esc(c)});if(on)o+='</mark>';return o;
+}
+const segTxt=r=>r[2]||'Trọn đường';
+const lead=r=>r[4]!=null?[r[4],'đất ở VT1']:r[5]!=null?[r[5],'TMDV VT1']:r[7]&&r[7][0]!=null?[r[7][0],'cây hằng năm']:[null,''];
+async function renderList(){
+  const all=chk('allp'),q=fold(st.q),wi=all?-1:(st.ward[pid]??-1);
+  if(!all&&wi>=0){const w=P.wards[wi];$('#winfo').textContent=`${w[0]} · ${w[1]}`;}
+  else $('#winfo').textContent=all?'Đang tìm ở mọi tỉnh đã có dữ liệu.':'Chọn xã, phường để thu hẹp kết quả.';
+  if(wi<0&&!q){$('#list').innerHTML='<div class="empty">Gõ tên đường hoặc chọn xã, phường để bắt đầu.</div>';lastList=[];return;}
+  let res=[];
+  if(all){for(const id of PIDS){const D=await load(id).catch(()=>null);if(D)res=res.concat(find(D,-1,q));}}
+  else res=find(P,wi,q);
+  res.sort((a,b)=>a[0]-b[0]||(a[1]===b[1]?a[2]-b[2]:PIDS.indexOf(a[1])-PIDS.indexOf(b[1])));
+  lastList=res.slice(0,300).map(x=>[x[1],x[2]]);
+  if(!lastList.length){$('#list').innerHTML='<div class="empty">Không tìm thấy. Thử gõ ngắn hơn, hoặc bỏ chọn xã, phường.</div>';pose('think',8000);say('Tôi chưa tìm thấy tuyến này. Thử gõ <b>ngắn hơn</b> hoặc chọn “Tất cả xã, phường” nhé.',6000);return;}
+  $('#list').innerHTML=lastList.map(([id,i])=>{const D=CACHE[id],r=D.rows[i],w=D.wards[r[0]],[pv,pl]=lead(r);
+    return `<button type="button" class="it${id===pid&&cur===i?' on':''}${q?' hit':''}" data-p="${id}" data-i="${i}" role="listitem"><span><span class="n">${hl(r[1],q)}</span><br><span class="s">${hl(segTxt(r),q)}${(wi<0||all)?' · '+esc(w[0]):''}${all?' · '+esc(D.short):''}</span></span><span class="p">${pv!=null?esc(vn(pv)):'–'}<br><span class="s">${esc(pl)}</span></span>${r[9]?'<span class="w">Số liệu khác thường, nên đối chiếu văn bản gốc</span>':''}</button>`}).join('')+(res.length>300?'<div class="empty">Hiện 300 kết quả đầu. Gõ thêm để lọc.</div>':'');
+}
+
+/* Tính giá */
+function calc(talk){
+  const C=CFG[pid],r=cur==null?null:P.rows[cur];
+  document.querySelectorAll('#kind button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind));
+  const pon=!r||C.posOn(r);$('#poswrap').hidden=!pon;
+  if(pos>C.pos.length)pos=1;
+  document.querySelectorAll('#pos button').forEach(b=>{const on=+b.dataset.p===pos;b.setAttribute('aria-pressed',on);b.style.background=on?PC[pos-1]:''});
+  $('#posh').textContent=C.pos[pos-1][1];
+  if(!r){$('#sel').textContent='Chọn một tuyến đường.';$('#big').textContent='–';$('#bigsub').textContent='';$('#steps').innerHTML='';$('#law').textContent='';$('#warnbox').innerHTML='';return;}
+  const w=P.wards[r[0]];
+  $('#sel').innerHTML=`<b style="color:#fff">${esc(r[1])}</b> · ${esc(segTxt(r))}<br>${esc(P.groups[r[3]]||'')}${P.groups[r[3]]?'<br>':''}${esc(w[0])} · ${esc(P.short)} · ${esc(r[8])}`;
+  const res=C.calc(r,kind,pon?pos:1);
+  $('#warnbox').innerHTML=r[9]?'<div class="warn">Số liệu dòng này khác thường so với các dòng cùng xã, phường (ví dụ giá TMDV cao hơn đất ở). Nên đối chiếu văn bản gốc trước khi dùng.</div>':'';
+  if(res&&res.none){$('#big').textContent='Không có giá';$('#bigsub').textContent=res.none;$('#steps').innerHTML='';$('#law').textContent='';return;}
+  if(!res){$('#big').textContent='Không có giá';$('#bigsub').textContent=`Dòng này không có giá ${KL(kind).toLowerCase()} trong bảng giá.`;$('#steps').innerHTML='';$('#law').textContent='';return;}
+  $('#big').innerHTML=`${esc(vn(res.v))} <span class="unit">đ/m²</span>`;
+  $('#bigsub').textContent=`≈ ${tr(res.v)}/m² · ${KL(kind)}${pon?' · vị trí '+pos:''}`;
+  $('#steps').innerHTML=res.s.map(([a,b])=>`<li><span>${esc(a)}</span><b>${esc(vn(b))}</b></li>`).join('');
+  $('#law').textContent='Căn cứ: '+P.nq+'; '+res.law.join('; ')+'.';
+  const tg=$('#tag');tg.classList.remove('go');void tg.offsetWidth;tg.classList.add('go');
+  if(talk){pose(r[9]?'think':'point',9000);say(r[9]?`Dòng <b>${esc(r[1])}</b> có số liệu lạ, anh chị đối chiếu văn bản gốc giúp tôi nhé.`:`<b>${esc(r[1])}</b> (${esc(P.short)}), ${esc(/^[A-Z]/.test(KL(kind))&&KL(kind).length<5?KL(kind):KL(kind).toLowerCase())}${pon?' VT'+pos:''}: <b>${esc(tr(res.v))}/m²</b>.`,7000);}
+  renderNN();
+}
+function renderOpts(){const C=CFG[pid],r=cur==null?null:P.rows[cur];const keep={};document.querySelectorAll('#opts select,#opts input').forEach(e=>keep[e.id]=e.type==='checkbox'?e.checked:e.value);
+  $('#opts').innerHTML=C.opts(r||[0]);for(const [k,v] of Object.entries(keep)){const e=document.getElementById(k);if(e){if(e.type==='checkbox')e.checked=v;else if([...e.options||[]].some(o=>o.value===v))e.value=v;}}}
+function pick(i,talk){cur=i;document.querySelectorAll('.it').forEach(b=>b.classList.toggle('on',b.dataset.p===pid&&+b.dataset.i===i));renderOpts();calc(talk);}
+
+/* Tab */
+function renderTabs(){
+  const T=[['rule','Cách xác định vị trí']];if(pid==='th'||pid==='nb'||pid==='bn')T.push(['nn','Đất nông nghiệp']);(P.tabs||[]).forEach((t,i)=>T.push(['x'+i,t.title]));T.push(['about','Nguồn dữ liệu']);
+  $('#tabs').innerHTML=T.map(([k,l],i)=>`<button role="tab" aria-selected="${i===0}" data-t="${k}">${esc(l)}</button>`).join('');
+  let h=`<section id="p-rule"><div class="rules">${CFG[pid].rules.map(r=>`<div class="rule"><b>${esc(r[0])}</b>${esc(r[1])}<div class="c">${esc(r[2])}</div></div>`).join('')}</div></section>`;
+  if(pid==='th'||pid==='nb'||pid==='bn')h+='<section id="p-nn" class="panel" hidden></section>';
+  (P.tabs||[]).forEach((t,i)=>{h+=`<section id="p-x${i}" class="panel" hidden><h2>${esc(t.title)}</h2><div class="scroll"><table><thead><tr>${t.cols.map((c,j)=>`<th${j>=t.cols.length-(t.rows[0]||[]).filter(x=>typeof x==='number').length?' class="num"':''}>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>'<tr>'+r.map(c=>typeof c==='number'?`<td class="num">${vn(c)}</td>`:`<td>${esc(c??'–')}</td>`).join('')+'</tr>').join('')}</tbody></table></div></section>`;});
+  const nf=P.rows.filter(r=>r[9]).length;
+  h+=`<section id="p-about" class="panel" hidden><h2>Nguồn dữ liệu · ${esc(P.name)}</h2><table><tbody><tr><th>Văn bản</th><td>${esc(P.nq)}, hiệu lực ${esc(P.date)}.</td></tr><tr><th>Dữ liệu</th><td>${esc(P.note)} Giá hiển thị đã quy về đồng/m².</td></tr><tr><th>Phạm vi</th><td>${P.wards.length} xã, phường; ${P.rows.length.toLocaleString('vi-VN')} dòng giá.</td></tr><tr><th>Đối chiếu</th><td>Mỗi dòng ghi phụ lục, trang hoặc sheet và dòng để tra lại văn bản gốc.</td></tr><tr><th>Cần lưu ý</th><td>${nf} dòng có số liệu khác thường, trang cảnh báo khi chọn.</td></tr><tr><th>Tổng hợp</th><td>Avalue Việt Nam · KESO. Phiên bản dữ liệu ${esc(P.v)}.</td></tr></tbody></table></section>`;
+  $('#panes').innerHTML=h;renderNN();
+}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('#panes>section').forEach(s=>s.hidden=s.id!=='p-'+b.dataset.t);});
+function renderNN(){
+  const p=$('#p-nn');if(!p)return;
+  if(pid==='nb'){const R=[['Trồng cây hằng năm, nuôi trồng thủy sản',80000,75000],['Trồng cây lâu năm (cả chăn nuôi tập trung, nông nghiệp khác)',85000,80000],['Đất nông nghiệp cùng thửa đất ở, không được công nhận đất ở',110000,100000]];
+   p.innerHTML='<h2>Đất nông nghiệp · Ninh Bình (1 vị trí)</h2><div class="scroll"><table><thead><tr><th>Loại đất (đ/m²)</th><th class="num">Các phường</th><th class="num">Các xã</th></tr></thead><tbody>'+R.map(r=>`<tr><td>${esc(r[0])}</td><td class="num">${vn(r[1])}</td><td class="num">${vn(r[2])}</td></tr>`).join('')+'</tbody></table></div><div class="law">Lâm nghiệp 30.000; làm muối 70.000; bãi bồi ngoài đê ven sông Hồng, Ninh Cơ, Đáy 30.000, ven sông khác 25.000; bãi bồi ven biển 40.000 đ/m² (NQ 38/2025, Điều 5).</div>';return;}
+  if(pid==='bn'){const G1='Kinh Bắc, Võ Cường, Vũ Ninh, Hạp Lĩnh, Nam Sơn, Từ Sơn, Tam Sơn, Đồng Nguyên, Phù Khê, Thuận Thành, Mão Điền, Trạm Lộ, Trí Quả, Song Liễu, Ninh Xá, Quế Võ, Phương Liễu, Nhân Hòa, Đào Viên, Bồng Lai, Chi Lăng, Phù Lãng, Yên Phong, Văn Môn, Tam Giang, Yên Trung, Tam Đa, Tiên Du, Liên Bão, Tân Chi, Đại Đồng, Phật Tích, Gia Bình, Nhân Thắng, Đại Lai, Cao Đức, Đông Cứu, Lương Tài, Lâm Thao, Trung Chính, Trung Kênh',G2='Hợp Thịnh, Hiệp Hoà, Hoàng Vân, Xuân Cẩm, Tự Lạn, Việt Yên, Nếnh, Vân Hà, Đồng Việt, Bắc Giang, Đa Mai, Tiền Phong, Tân An, Yên Dũng, Tân Tiến, Cảnh Thụy',R1='Kinh Bắc, Võ Cường, Vũ Ninh, Hạp Lĩnh, Nam Sơn, Tam Sơn, Đào Viên, Bồng Lai, Phù Lãng, Liên Bão, Đại Đồng, Phật Tích, Đông Cứu';
+   const w=cur!=null?P.wards[P.rows[cur][0]][0].replace(/^(Phường|Xã)\s+/,''):'';const has=(g)=>w&&g.split(', ').some(x=>x.toLowerCase()===w.toLowerCase());
+   const g=w?(has(G1)?'nhóm 1':has(G2)?'nhóm 2':'nhóm 3'):'';
+   p.innerHTML='<h2>Đất nông nghiệp · Bắc Ninh</h2>'+(w?`<p class="hint">${esc(w)} thuộc ${g} (cây hằng năm, cây lâu năm, thủy sản)${has(R1)?' và nhóm 1 của đất rừng sản xuất':''}.</p>`:'')+'<div class="scroll"><table><thead><tr><th>Nhóm xã, phường</th><th class="num">Cây hằng năm, cây lâu năm, thủy sản</th><th class="num">Rừng sản xuất</th></tr></thead><tbody>'+
+   `<tr><td>Nhóm 1: ${esc(G1)}</td><td class="num">90.000</td><td class="num">–</td></tr><tr><td>Nhóm 2: ${esc(G2)}</td><td class="num">80.000</td><td class="num">–</td></tr><tr><td>Nhóm 3: các xã, phường còn lại</td><td class="num">70.000</td><td class="num">–</td></tr><tr><td>Rừng SX nhóm 1: ${esc(R1)}</td><td class="num">–</td><td class="num">40.000</td></tr><tr><td>Rừng SX: các xã, phường còn lại</td><td class="num">–</td><td class="num">30.000</td></tr></tbody></table></div><div class="law">Đơn vị đồng/m² (Phụ lục 01–04, NQ 128/2025). Rừng phòng hộ, đặc dụng tính như rừng sản xuất; chăn nuôi tập trung, nông nghiệp khác tính như cây hằng năm (Điều 6).</div>`;return;}
+  if(pid!=='th')return;
+  const wi=cur!=null?P.rows[cur][0]:(st.ward[pid]??-1);
+  if(wi<0){p.innerHTML='<h2>Đất nông nghiệp</h2><p class="hint">Chọn xã, phường hoặc một tuyến đường để xem giá đất nông nghiệp.</p>';return;}
+  const w=P.wards[wi],V=w[3]||[];
+  p.innerHTML=`<h2>Đất nông nghiệp · ${esc(w[0])}</h2>`+(V.length?V.map(([lab,o])=>`${lab?`<p class="hint">${esc(lab)}</p>`:''}<div class="scroll"><table><thead><tr><th>Loại đất (đ/m²)</th><th class="num">Vị trí 1</th><th class="num">Vị trí 2</th></tr></thead><tbody>${['CHN','CLN','NTS','RSX'].filter(k=>o[k]).map(k=>`<tr><td>${esc(NNL[k])}</td><td class="num">${o[k][0]!=null?vn(o[k][0]):'–'}</td><td class="num">${o[k][1]!=null?vn(o[k][1]):'–'}</td></tr>`).join('')}</tbody></table></div>`).join(''):'<p class="hint">Không tìm thấy giá nông nghiệp của xã, phường này trong Phụ lục I–IV.</p>')+
+  `<div class="law">Đất làm muối: ${vn(P.salt)} đ/m² (Phụ lục V, 1 vị trí). Rừng phòng hộ, đặc dụng tính như rừng sản xuất; chăn nuôi tập trung và đất nông nghiệp khác tính bằng cây hằng năm VT1 (NQ 52/2025, Điều 1 mục 3).</div>`;
+}
+
+/* Sự kiện */
+$('#list').addEventListener('click',async e=>{const b=e.target.closest('.it');if(!b)return;const id=b.dataset.p,i=+b.dataset.i;
+  if(id!==pid){pid=id;st.p=id;save();P=CACHE[id];document.querySelectorAll('#prov button').forEach(x=>x.setAttribute('aria-checked',x.dataset.p===id));$('#h1').textContent=`Tra cứu giá đất ${P.short} 2026`;kind='o';pos=1;wardOpts();renderKinds();renderTabs();}
+  pick(i,true);});
+$('#ward').addEventListener('change',e=>{st.ward[pid]=+e.target.value;save();renderList().then(()=>{const f=lastList.find(x=>x[0]===pid);if(f)pick(f[1],true);else{cur=null;calc();}renderNN();});});
+let tmr;$('#q').addEventListener('input',e=>{st.q=e.target.value;save();pose('think');clearTimeout(tmr);tmr=setTimeout(async()=>{await renderList();const f=lastList.find(x=>x[0]===pid)||lastList[0];if(f){if(f[0]!==pid)$('#list').querySelector('.it')?.click();else pick(f[1],false);say(`Tìm thấy <b>${lastList.length>=300?'hơn 300':lastList.length}</b> dòng. Bấm một dòng để xem đơn giá.`,5000);}},180)});
+$('#allp').addEventListener('change',()=>{if(chk('allp'))say('Tôi sẽ tìm ở cả <b>'+PIDS.map(i=>CFG[i].label).join(', ')+'</b>. Lần đầu cần tải thêm dữ liệu, chờ vài giây nhé.',6000);renderList();});
+$('#kind').addEventListener('click',e=>{const b=e.target.closest('button');if(b){kind=b.dataset.k;calc(true)}});
+$('#pos').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pos=+b.dataset.p;calc(true)}});
+$('#opts').addEventListener('change',()=>calc(true));
+$('#copy').addEventListener('click',async()=>{
+  if(cur==null)return;const r=P.rows[cur],w=P.wards[r[0]];
+  const lines=[`${r[1]} (${segTxt(r)}), ${w[0]}, ${P.name}`,`${KL(kind)}${$('#poswrap').hidden?'':', vị trí '+pos}: ${$('#big').textContent.trim()}`,...[...document.querySelectorAll('#steps li')].map(li=>'  '+li.children[0].textContent+': '+li.children[1].textContent),$('#law').textContent,'Nguồn: '+r[8]+'. Tra cứu giá đất 2026, Avalue Việt Nam · KESO.'];
+  try{await navigator.clipboard.writeText(lines.join('\n'));toast('Đã sao chép');say('Đã chép kết quả, anh chị dán vào hồ sơ được rồi.',4000);pose('jump',2500);anim('jump');}catch(e){toast('Trình duyệt chặn sao chép');}
+});
+$('#q').value=st.q||'';
+if(!st.ward.hcm&&!st.q&&st.p==='hcm')st.ward.hcm=0;
+setProv(st.p,false).then(()=>setTimeout(()=>say('Xin chào, tôi là <b>KESO</b> của Avalue. Chọn tỉnh, gõ tên đường, tôi tính đơn giá ngay.',8000),600));
+}
+
+</script>
+</body>
+</html>
