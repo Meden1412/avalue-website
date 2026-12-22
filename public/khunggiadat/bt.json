@@ -1,0 +1,22 @@
+{"v":"2026-12-22","decisions":[
+{"id":"hcm-7042-2026","pid":"hcm","so":"7042/QĐ-UBND","ngay":"18/12/2026","coquan":"UBND phường Chánh Hưng","ward":"Phường Chánh Hưng","duan":"Chỉnh trang đô thị khu vực rạch Ông Lớn trên địa bàn phường Chánh Hưng","chungthu":"Chứng thư định giá đất số 489/2026/76112/CT-TV ngày 10/12/2026, Công ty CP Định giá và Đầu tư Kinh doanh BĐS Thịnh Vượng","ghichu":"Kèm Phương án bồi thường, hỗ trợ, tái định cư số 09/PATT-HĐBTHTTĐC ngày 18/12/2026. Hiệu lực từ ngày ký.",
+"items":[
+{"road":"PHẠM THẾ HIỂN","seg":"CẦU RẠCH ÔNG → CẦU HIỆP ÂN 1","loai":"Đất ở tại đô thị","vt":"VT1, thuộc đoạn nằm hai bên dạ cầu (song song cầu)","bang":69720000,"bt":134234000},
+{"road":"PHẠM THẾ HIỂN","seg":"CẦU RẠCH ÔNG → CẦU HIỆP ÂN 1","loai":"Đất ở tại đô thị","vt":"VT4, độ sâu dưới 100m","bang":31872000,"bt":90645000},
+{"road":"PHẠM THẾ HIỂN","seg":"CẦU RẠCH ÔNG → CẦU HIỆP ÂN 1","loai":"Đất ở tại đô thị","vt":"VT4, độ sâu từ 100m trở lên","bang":28684800,"bt":81780000},
+{"road":"DƯƠNG BÁ TRẠC","seg":"TRƯỜNG RẠCH ÔNG → CẢNG PHƯỜNG 1","loai":"Đất ở tại đô thị","vt":"VT1 (nay gọi là Dương Bá Trạc nhánh 2)","bang":100400000,"bt":160120000},
+{"road":"DƯƠNG BÁ TRẠC","seg":"TRƯỜNG RẠCH ÔNG → CẢNG PHƯỜNG 1","loai":"Đất ở tại đô thị","vt":"VT1 và một mặt hẻm","bang":100400000,"bt":167674000},
+{"road":"DƯƠNG BÁ TRẠC","seg":"PHẠM THẾ HIỂN → CẦU SÔNG XÁNG","loai":"Đất ở tại đô thị","vt":"VT4, độ sâu từ 100m trở lên","bang":46195200,"bt":90596000},
+{"road":"DƯƠNG BÁ TRẠC","seg":"TRƯỜNG RẠCH ÔNG → CẢNG PHƯỜNG 1","loai":"Đất ở tại đô thị","vt":"VT4, độ sâu từ 100m trở lên","bang":28915200,"bt":85940000},
+{"road":"DƯƠNG BÁ TRẠC","seg":"TRƯỜNG RẠCH ÔNG → CẢNG PHƯỜNG 1","loai":"Đất ở tại đô thị","vt":"VT4, độ sâu dưới 100m","bang":32128000,"bt":98150000},
+{"road":"DƯƠNG BÁ TRẠC","seg":"PHẠM THẾ HIỂN → CẦU SÔNG XÁNG","loai":"Đất tôn giáo, tín ngưỡng","vt":"VT4, độ sâu từ 100m trở lên","bang":27717120,"bt":72242000},
+{"road":"DƯƠNG BÁ TRẠC","seg":"TRƯỜNG RẠCH ÔNG → CẢNG PHƯỜNG 1","loai":"Đất tôn giáo, tín ngưỡng","vt":"VT4, độ sâu dưới 100m","bang":19276800,"bt":67379000},
+{"road":"DƯƠNG BÁ TRẠC","seg":"","loai":"Đất nông nghiệp trồng cây hằng năm","vt":"Khu vực 2, VT2, trong khu dân cư; đất nông nghiệp trong cùng thửa có nhà ở","bang":10265600,"bt":11719000},
+{"road":"DƯƠNG BÁ TRẠC","seg":"","loai":"Đất nông nghiệp trồng cây lâu năm","vt":"Khu vực 2, VT2, trong khu dân cư; đất nông nghiệp trong cùng thửa có nhà ở","bang":12832000,"bt":14275000},
+{"road":"TẠ QUANG BỬU","seg":"CẢNG PHƯỜNG 1 → DƯƠNG BÁ TRẠC","loai":"Đất ở tại đô thị","vt":"VT1 (nay gọi là Dương Bá Trạc nhánh 1)","bang":69700000,"bt":163094000},
+{"road":"TẠ QUANG BỬU","seg":"CẢNG PHƯỜNG 1 → DƯƠNG BÁ TRẠC","loai":"Đất ở tại đô thị","vt":"VT1 và một mặt hẻm","bang":69700000,"bt":176597000},
+{"road":"TẠ QUANG BỬU","seg":"CẢNG PHƯỜNG 1 → DƯƠNG BÁ TRẠC","loai":"Đất ở tại đô thị","vt":"VT4, độ sâu dưới 100m","bang":22304000,"bt":98573000},
+{"road":"TẠ QUANG BỬU","seg":"CẢNG PHƯỜNG 1 → DƯƠNG BÁ TRẠC","loai":"Đất ở tại đô thị","vt":"VT4, độ sâu từ 100m trở lên","bang":20073600,"bt":87657000},
+{"road":"TẠ QUANG BỬU","seg":"CẢNG PHƯỜNG 1 → DƯƠNG BÁ TRẠC","loai":"Đất sản xuất kinh doanh phi nông nghiệp (không phải TMDV)","vt":"VT1 (nay gọi là Dương Bá Trạc nhánh 1)","bang":34900000,"bt":92582000}
+]}
+]}

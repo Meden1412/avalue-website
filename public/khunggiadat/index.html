@@ -73,6 +73,13 @@ mark{background:rgba(229,51,43,.38);color:#fff;border-radius:4px;padding:0 2px}
 .steps li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.12)}
 .steps li b{white-space:nowrap;font-variant-numeric:tabular-nums}
 .law{font-size:13px;color:var(--mut);margin-top:10px;line-height:1.5}
+.bt{margin-top:14px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#1E2A22,#11161A);border:1px solid rgba(76,201,140,.5)}
+.bt h3{margin:0 0 4px;font-size:16px;color:#8FE3B5}
+.bt .meta{font-size:13px;color:var(--mut);margin-bottom:8px;line-height:1.45}
+.bt table{font-size:14px}.bt td,.bt th{padding:6px 6px}
+.bt .k{color:#8FE3B5;font-weight:700}
+.bt .other{font-size:13px;color:var(--mut);margin-top:6px}
+.it .b{grid-column:1/-1;font-size:12.5px;color:#8FE3B5;font-weight:600}
 .warn{margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(255,178,122,.12);border:1px solid rgba(255,178,122,.45);color:#FFD9BD;font-size:14px}
 .btn{min-height:46px;border-radius:12px;border:0;background:linear-gradient(180deg,#F0483F,#C8211A);color:#fff;font:inherit;font-weight:800;padding:0 18px;cursor:pointer}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
@@ -182,6 +189,7 @@ body.locked .keso{display:none}
         <div class="law" id="law"></div>
         <div id="warnbox"></div>
       </div>
+      <div id="btbox"></div>
       <div class="row"><button class="btn" id="copy" type="button">Sao chép kết quả</button></div>
     </section>
   </div>
@@ -362,9 +370,37 @@ const CFG={
    else return {none:`Bảng giá không ghi vị trí ${p} cho dòng này.`};
    const sp=val('o_sp');if(sp){const [f,t,m]=sp.split('|');v*=+f;s.push([`${t}: × ${String(Math.round(f*100))}%`,v]);law.push('Điều 5 khoản '+m);}
    return {v,s,law};},
-  rules:[['Đô thị, trục đường lớn: tối đa 4 vị trí','VT1 tiếp giáp mặt đường. VT2 ngõ, đường nhánh rộng từ 5m, sâu dưới 100m. VT3 ngõ rộng từ 5m, sâu trên 100m. VT4 các thửa còn lại.','Điều 3 khoản 4; Điều 4 khoản 2'],['Bảng chỉ ghi VT1','VT2 = 80%, VT3 = 60%, VT4 = 40% giá VT1.','Điều 5 khoản 13'],['TMDV, SXKD thửa sâu','VT1 đến 50m; VT2 trên 50m đến 100m; VT3 trên 100m đến 150m; VT4 phần còn lại.','Điều 3 khoản 5'],['Nông thôn: 3 khu vực × 3 vị trí','Khu vực 1 trung tâm xã, ven trục giao thông, gần UBND, trường, chợ, KCN; khu vực 2 ven đường liên thôn; khu vực 3 còn lại. Mỗi khu vực VT1 mặt tiền, VT2 tiếp giáp VT1, VT3 còn lại.','Điều 3 khoản 6; Điều 4 khoản 3'],['Nhiều mặt tiếp giáp','Hai mặt đường hoặc một đường một thoáng +10%; ba mặt và tương đương +15%; bốn mặt và tương đương +20%; một đường một thoáng +5% so với lô một mặt đường.','Điều 5 khoản 12 điểm a–d'],['Giáp nghĩa trang, bãi rác','Giảm 10% so với giá đất tại đường giao thông cùng vị trí.','Điều 5 khoản 12 điểm đ'],['Thửa giáp nhiều đường, nhiều ngõ','Lấy hướng có giá cao nhất; ngõ thông nhiều ngõ giá khác nhau áp vị trí có giá cao nhất.','Điều 3 khoản 4 điểm b, c, d'],['Đất phi nông nghiệp khác','Trụ sở, công trình sự nghiệp, tôn giáo, công cộng không kinh doanh theo TMDV; công cộng có kinh doanh, khoáng sản theo SXKD; nghĩa trang, nhà tang lễ bằng 50% đất ở cùng vị trí.','Điều 6']]}
+  rules:[['Đô thị, trục đường lớn: tối đa 4 vị trí','VT1 tiếp giáp mặt đường. VT2 ngõ, đường nhánh rộng từ 5m, sâu dưới 100m. VT3 ngõ rộng từ 5m, sâu trên 100m. VT4 các thửa còn lại.','Điều 3 khoản 4; Điều 4 khoản 2'],['Bảng chỉ ghi VT1','VT2 = 80%, VT3 = 60%, VT4 = 40% giá VT1.','Điều 5 khoản 13'],['TMDV, SXKD thửa sâu','VT1 đến 50m; VT2 trên 50m đến 100m; VT3 trên 100m đến 150m; VT4 phần còn lại.','Điều 3 khoản 5'],['Nông thôn: 3 khu vực × 3 vị trí','Khu vực 1 trung tâm xã, ven trục giao thông, gần UBND, trường, chợ, KCN; khu vực 2 ven đường liên thôn; khu vực 3 còn lại. Mỗi khu vực VT1 mặt tiền, VT2 tiếp giáp VT1, VT3 còn lại.','Điều 3 khoản 6; Điều 4 khoản 3'],['Nhiều mặt tiếp giáp','Hai mặt đường hoặc một đường một thoáng +10%; ba mặt và tương đương +15%; bốn mặt và tương đương +20%; một đường một thoáng +5% so với lô một mặt đường.','Điều 5 khoản 12 điểm a–d'],['Giáp nghĩa trang, bãi rác','Giảm 10% so với giá đất tại đường giao thông cùng vị trí.','Điều 5 khoản 12 điểm đ'],['Thửa giáp nhiều đường, nhiều ngõ','Lấy hướng có giá cao nhất; ngõ thông nhiều ngõ giá khác nhau áp vị trí có giá cao nhất.','Điều 3 khoản 4 điểm b, c, d'],['Đất phi nông nghiệp khác','Trụ sở, công trình sự nghiệp, tôn giáo, công cộng không kinh doanh theo TMDV; công cộng có kinh doanh, khoáng sản theo SXKD; nghĩa trang, nhà tang lễ bằng 50% đất ở cùng vị trí.','Điều 6']]},
+ kh:{label:'Khánh Hòa',file:'/khunggiadat/p_kh.json',hidden:true,
+  kinds:[['o','Đất ở'],['tm','TMDV'],['sx','SXKD']],
+  pos:[['VT1','Tiếp giáp đường phố, trục giao thông chính; nông thôn: đường liên xã, đường trong xã rộng từ 6m.'],['VT2','Đô thị: hẻm rộng từ 6m. Ven trục chính: hẻm từ 3,5m, cách lề dưới 100m. Nông thôn: đường rộng 3,5m đến dưới 6m.'],['VT3','Đô thị: hẻm rộng 3,5m đến dưới 6m. Ven trục chính: hẻm dưới 3,5m. Nông thôn: các vị trí còn lại.'],['VT4','Đô thị: hẻm rộng 2m đến dưới 3,5m.'],['VT5','Đô thị: hẻm dưới 2m hoặc vị trí còn lại kém hơn VT4.']],
+  posOn:()=>true,
+  opts:()=>`<label class="tg"><input type="checkbox" id="o_far"> VT2–VT5 cách đường phố trên 200m (× 0,9)</label><label class="tg"><input type="checkbox" id="o_dirt"> VT2–VT5 hẻm chưa trải nhựa, bê tông (× 0,9)</label>`+
+   fld('o_dep','Chiều sâu thửa ven trục giao thông chính ở nông thôn (đất ở)',[['1','Đến 30m: × 1,0'],['0.6','Trên 30m đến 60m: × 0,6'],['0.4','Trên 60m đến 100m: × 0,4'],['0.3','Trên 100m: × 0,3']])+
+   fld('o_sp','Trường hợp đặc biệt (Điều 6)',[['','Không có'],['1.1|Tiếp giáp 2 đường (hoặc 2 hẻm), hoặc 1 đường và biển, sông rộng trên 100m|6 khoản 1','2 đường / 2 hẻm / đường và biển: × 1,1'],['1.15|Tiếp giáp 2 đường và 1 hẻm, 2 hẻm và 1 đường, hoặc 2 đường và biển|6 khoản 1','2 đường + 1 hẻm / 2 đường + biển: × 1,15'],['1.2|Tiếp giáp 3 đường (3 hẻm) trở lên, hoặc 3 đường và biển|6 khoản 1','3 đường trở lên: × 1,2'],['1.05|Một mặt đường (VT1) và một mặt hẻm|6 khoản 2','Một mặt đường và một mặt hẻm: × 1,05'],['0.7|Phần diện tích bị thửa mặt tiền của chủ khác che khuất|6 khoản 4','Phần bị che khuất: × 0,7'],['0.9|Giáp mặt tiền nhưng không đi trực tiếp ra đường chính (đường gom, mương)|6 khoản 6','Không ra trực tiếp đường chính: × 0,9'],['0.95|Trũng thấp hơn mặt đường 1–2m (nông thôn 5%)|6 khoản 7','Trũng 1–2m, nông thôn: −5%'],['0.9|Trũng thấp hơn mặt đường 2–3m (nông thôn 10%)|6 khoản 7','Trũng 2–3m, nông thôn: −10%'],['0.85|Trũng thấp hơn mặt đường từ 3m (nông thôn 15%)|6 khoản 7','Trũng từ 3m, nông thôn: −15%'],['0.975|Trũng thấp hơn mặt đường 1–2m (đô thị 2,5%)|6 khoản 7','Trũng 1–2m, đô thị: −2,5%'],['0.95|Trũng thấp hơn mặt đường 2–3m (đô thị 5%)|6 khoản 7','Trũng 2–3m, đô thị: −5%'],['0.925|Trũng thấp hơn mặt đường từ 3m (đô thị 7,5%)|6 khoản 7','Trũng từ 3m, đô thị: −7,5%']]),
+  calc(r,k,p){const A=r[11]||[];let b=A[p-1];if(b==null){return A.some(v=>v!=null)?{none:`Bảng giá không ghi vị trí ${p} cho dòng này. Các vị trí có giá: `+A.map((v,i)=>v!=null?'VT'+(i+1):null).filter(Boolean).join(', ')+'.'}:null;}
+   const s=[[`Đất ở VT${p} (bảng giá)`,b]],law=['Điều 4 (vị trí)'];let v=b;
+   if(k==='tm'){v=b*.8;s.push(['TMDV = 80% giá đất ở cùng vị trí',v]);law.push('Điều 8 khoản 2');}
+   if(k==='sx'){v=b*.6;s.push(['SXKD = 60% giá đất ở cùng vị trí',v]);law.push('Điều 8 khoản 2');}
+   if(p>1&&chk('o_far')){v*=.9;s.push(['Cách đường phố trên 200m: × 0,9',v]);law.push('Điều 4 khoản 5');}
+   if(p>1&&chk('o_dirt')){v*=.9;s.push(['Hẻm chưa trải nhựa, bê tông: × 0,9',v]);law.push('Điều 4 khoản 6');}
+   const d=+(val('o_dep')||1);if(d<1&&k==='o'){v*=d;s.push([`Chiều sâu thửa ven trục chính: × ${String(d).replace('.',',')}`,v]);law.push('Điều 4 khoản 2 điểm c');}
+   const sp=val('o_sp');if(sp){const [f,t,m]=sp.split('|');v*=+f;s.push([`${t}: × ${f.replace('.',',')}`,v]);law.push('Điều '+m);}
+   return {v,s,law};},
+  rules:[['Đô thị: 5 vị trí','VT1 giáp đường phố; VT2 hẻm từ 6m; VT3 hẻm 3,5m đến dưới 6m; VT4 hẻm 2m đến dưới 3,5m; VT5 hẻm dưới 2m. Đường hiện trạng hẹp thì giảm số vị trí. Giá từng vị trí ghi sẵn trong bảng.','Điều 4 khoản 3'],['Nông thôn: 2 khu vực × 3 vị trí','Khu vực 1 trung tâm xã, gần UBND, trường, chợ, khu công nghiệp; khu vực 2 còn lại. VT1 giáp đường rộng từ 6m; VT2 đường 3,5m đến dưới 6m; VT3 còn lại.','Điều 4 khoản 2 điểm a'],['Ven trục giao thông chính','VT1 giáp trục chính; VT2 hẻm từ 3,5m cách lề dưới 100m = 0,5 VT1; VT3 hẻm dưới 3,5m = 0,3 VT1. Thửa sâu: 30–60m × 0,6; 60–100m × 0,4; trên 100m × 0,3.','Điều 4 khoản 2 điểm b, c'],['TMDV, SXKD','TMDV = 80%, SXKD = 60% giá đất ở cùng vị trí.','Điều 8 khoản 2'],['Hệ số Kmđ, khoảng cách','Thửa VT1 có Kmđ = R/D dưới 0,25: phần ngoài Kmđ 0,25 × 0,9. VT2–VT5 cách đường phố trên 200m × 0,9. Hẻm chưa trải nhựa, bê tông × 0,9.','Điều 4 khoản 5, 6'],['Nhiều mặt tiếp giáp','2 đường × 1,1; 2 đường + 1 hẻm × 1,15; 3 đường trở lên × 1,2; một mặt đường và một mặt hẻm × 1,05.','Điều 6 khoản 1, 2'],['Che khuất, đường gom, trũng','Phần bị che khuất × 0,7; không ra trực tiếp đường chính × 0,9; trũng thấp: nông thôn giảm 5/10/15%, đô thị 2,5/5/7,5%.','Điều 6 khoản 4, 6, 7'],['Giáp ranh','Đô thị: 20m giáp ranh tính bình quân hai đoạn, ngã giao nhân 1,1. Phường – xã: 100m mỗi bên, tính trung bình cộng.','Điều 5']]}
 };
-const PIDS=Object.keys(CFG);
+const PIDS=Object.keys(CFG).filter(k=>!CFG[k].hidden);
+/* Đơn giá bồi thường */
+let BT=null;
+const btReady=fetch('/khunggiadat/bt.json').then(r=>r.ok?r.json():null).then(d=>{BT=d;}).catch(()=>{});
+function btFor(id,D,r){
+  if(!BT||!r)return [];const w=fold(D.wards[r[0]][0]),nm=fold(r[1]),sg=fold(r[2]||'');const out=[];
+  for(const d of BT.decisions){if(d.pid!==id||fold(d.ward)!==w)continue;
+    const ex=d.items.filter(x=>fold(x.road)===nm&&(!x.seg||fold(x.seg)===sg));
+    const ot=d.items.filter(x=>fold(x.road)===nm&&x.seg&&fold(x.seg)!==sg);
+    if(ex.length||ot.length)out.push({d,ex,ot});}
+  return out;
+}
 function KL(k){for(const c of PIDS)for(const [a,b] of CFG[c].kinds)if(a===k)return k==='tm'?'TMDV':k==='sx'?'SXKD':k==='o'?'Đất ở':NNL[k];return k;}
 const chk=id=>{const e=document.getElementById(id);return !!(e&&e.checked);};
 const val=id=>{const e=document.getElementById(id);return e?e.value:'';};
@@ -452,7 +488,7 @@ async function renderList(){
   lastList=res.slice(0,300).map(x=>[x[1],x[2]]);
   if(!lastList.length){$('#list').innerHTML='<div class="empty">Không tìm thấy. Thử gõ ngắn hơn, hoặc bỏ chọn xã, phường.</div>';pose('think',8000);say('Tôi chưa tìm thấy tuyến này. Thử gõ <b>ngắn hơn</b> hoặc chọn “Tất cả xã, phường” nhé.',6000);return;}
   $('#list').innerHTML=lastList.map(([id,i])=>{const D=CACHE[id],r=D.rows[i],w=D.wards[r[0]],[pv,pl]=lead(r);
-    return `<button type="button" class="it${id===pid&&cur===i?' on':''}${q?' hit':''}" data-p="${id}" data-i="${i}" role="listitem"><span><span class="n">${hl(r[1],q)}</span><br><span class="s">${hl(segTxt(r),q)}${(wi<0||all)?' · '+esc(w[0]):''}${all?' · '+esc(D.short):''}</span></span><span class="p">${pv!=null?esc(vn(pv)):'–'}<br><span class="s">${esc(pl)}</span></span>${r[9]?'<span class="w">Số liệu khác thường, nên đối chiếu văn bản gốc</span>':''}</button>`}).join('')+(res.length>300?'<div class="empty">Hiện 300 kết quả đầu. Gõ thêm để lọc.</div>':'');
+    return `<button type="button" class="it${id===pid&&cur===i?' on':''}${q?' hit':''}" data-p="${id}" data-i="${i}" role="listitem"><span><span class="n">${hl(r[1],q)}</span><br><span class="s">${hl(segTxt(r),q)}${(wi<0||all)?' · '+esc(w[0]):''}${all?' · '+esc(D.short):''}</span></span><span class="p">${pv!=null?esc(vn(pv)):'–'}<br><span class="s">${esc(pl)}</span></span>${r[9]?'<span class="w">Số liệu khác thường, nên đối chiếu văn bản gốc</span>':''}${btFor(id,D,r).some(x=>x.ex.length)?'<span class="b">● Có đơn giá bồi thường đã phê duyệt</span>':''}</button>`}).join('')+(res.length>300?'<div class="empty">Hiện 300 kết quả đầu. Gõ thêm để lọc.</div>':'');
 }
 
 /* Tính giá */
@@ -463,11 +499,12 @@ function calc(talk){
   if(pos>C.pos.length)pos=1;
   document.querySelectorAll('#pos button').forEach(b=>{const on=+b.dataset.p===pos;b.setAttribute('aria-pressed',on);b.style.background=on?PC[pos-1]:''});
   $('#posh').textContent=C.pos[pos-1][1];
-  if(!r){$('#sel').textContent='Chọn một tuyến đường.';$('#big').textContent='–';$('#bigsub').textContent='';$('#steps').innerHTML='';$('#law').textContent='';$('#warnbox').innerHTML='';return;}
+  if(!r){$('#btbox').innerHTML='';$('#sel').textContent='Chọn một tuyến đường.';$('#big').textContent='–';$('#bigsub').textContent='';$('#steps').innerHTML='';$('#law').textContent='';$('#warnbox').innerHTML='';return;}
   const w=P.wards[r[0]];
   $('#sel').innerHTML=`<b style="color:#fff">${esc(r[1])}</b> · ${esc(segTxt(r))}<br>${esc(P.groups[r[3]]||'')}${P.groups[r[3]]?'<br>':''}${esc(w[0])} · ${esc(P.short)} · ${esc(r[8])}`;
   const res=C.calc(r,kind,pon?pos:1);
   $('#warnbox').innerHTML=r[9]?'<div class="warn">Số liệu dòng này khác thường so với các dòng cùng xã, phường (ví dụ giá TMDV cao hơn đất ở). Nên đối chiếu văn bản gốc trước khi dùng.</div>':'';
+  renderBT(r);
   if(res&&res.none){$('#big').textContent='Không có giá';$('#bigsub').textContent=res.none;$('#steps').innerHTML='';$('#law').textContent='';return;}
   if(!res){$('#big').textContent='Không có giá';$('#bigsub').textContent=`Dòng này không có giá ${KL(kind).toLowerCase()} trong bảng giá.`;$('#steps').innerHTML='';$('#law').textContent='';return;}
   $('#big').innerHTML=`${esc(vn(res.v))} <span class="unit">đ/m²</span>`;
@@ -478,17 +515,26 @@ function calc(talk){
   if(talk){pose(r[9]?'think':'point',9000);say(r[9]?`Dòng <b>${esc(r[1])}</b> có số liệu lạ, anh chị đối chiếu văn bản gốc giúp tôi nhé.`:`<b>${esc(r[1])}</b> (${esc(P.short)}), ${esc(/^[A-Z]/.test(KL(kind))&&KL(kind).length<5?KL(kind):KL(kind).toLowerCase())}${pon?' VT'+pos:''}: <b>${esc(tr(res.v))}/m²</b>.`,7000);}
   renderNN();
 }
+function btTable(items,showSeg){return '<div class="scroll"><table><thead><tr><th>Loại đất · vị trí</th><th class="num">Theo bảng giá</th><th class="num">Đơn giá bồi thường</th><th class="num">Gấp</th></tr></thead><tbody>'+items.map(x=>`<tr><td>${esc(x.loai)}<br><span class="hint">${esc(x.vt)}${showSeg&&x.seg?' · đoạn '+esc(x.seg):''}</span></td><td class="num">${x.bang?vn(x.bang):'–'}</td><td class="num k">${vn(x.bt)}</td><td class="num">${x.bang?(x.bt/x.bang).toFixed(2).replace('.',','):'–'}</td></tr>`).join('')+'</tbody></table></div>';}
+function btMeta(d){return `<div class="meta"><b style="color:#fff">Quyết định số ${esc(d.so)} ngày ${esc(d.ngay)}</b> của ${esc(d.coquan)}<br>Dự án: ${esc(d.duan)}${d.chungthu?'<br>'+esc(d.chungthu):''}</div>`;}
+function renderBT(r){
+  const L=btFor(pid,P,r);
+  if(!L.length){$('#btbox').innerHTML='';return;}
+  $('#btbox').innerHTML=L.map(({d,ex,ot})=>`<div class="bt"><h3>Đơn giá bồi thường đã phê duyệt</h3>${btMeta(d)}${ex.length?btTable(ex,false):''}${ot.length?`<div class="other">${ex.length?'Cùng tuyến, đoạn khác':'Quyết định có đơn giá cho tuyến này ở đoạn khác'}:</div>`+btTable(ot,true):''}<div class="law">Đơn giá cụ thể chỉ áp dụng cho dự án nêu trên, không thay thế bảng giá đất. Cột “Gấp” = đơn giá bồi thường / giá theo bảng giá ghi trong quyết định.</div></div>`).join('');
+  if(L.some(x=>x.ex.length))say(`Tuyến <b>${esc(r[1])}</b> có đơn giá bồi thường theo <b>QĐ ${esc(L[0].d.so)}</b> ngày ${esc(L[0].d.ngay)}.`,7000);
+}
 function renderOpts(){const C=CFG[pid],r=cur==null?null:P.rows[cur];const keep={};document.querySelectorAll('#opts select,#opts input').forEach(e=>keep[e.id]=e.type==='checkbox'?e.checked:e.value);
   $('#opts').innerHTML=C.opts(r||[0]);for(const [k,v] of Object.entries(keep)){const e=document.getElementById(k);if(e){if(e.type==='checkbox')e.checked=v;else if([...e.options||[]].some(o=>o.value===v))e.value=v;}}}
 function pick(i,talk){cur=i;document.querySelectorAll('.it').forEach(b=>b.classList.toggle('on',b.dataset.p===pid&&+b.dataset.i===i));renderOpts();calc(talk);}
 
 /* Tab */
 function renderTabs(){
-  const T=[['rule','Cách xác định vị trí']];if(pid==='th'||pid==='nb'||pid==='bn')T.push(['nn','Đất nông nghiệp']);(P.tabs||[]).forEach((t,i)=>T.push(['x'+i,t.title]));T.push(['about','Nguồn dữ liệu']);
+  const T=[['rule','Cách xác định vị trí']];if(pid==='th'||pid==='nb'||pid==='bn'||pid==='kh')T.push(['nn','Đất nông nghiệp']);(P.tabs||[]).forEach((t,i)=>T.push(['x'+i,t.title]));const BD=BT?BT.decisions.filter(d=>d.pid===pid):[];if(BD.length)T.push(['bt','Đơn giá bồi thường']);T.push(['about','Nguồn dữ liệu']);
   $('#tabs').innerHTML=T.map(([k,l],i)=>`<button role="tab" aria-selected="${i===0}" data-t="${k}">${esc(l)}</button>`).join('');
   let h=`<section id="p-rule"><div class="rules">${CFG[pid].rules.map(r=>`<div class="rule"><b>${esc(r[0])}</b>${esc(r[1])}<div class="c">${esc(r[2])}</div></div>`).join('')}</div></section>`;
-  if(pid==='th'||pid==='nb'||pid==='bn')h+='<section id="p-nn" class="panel" hidden></section>';
+  if(pid==='th'||pid==='nb'||pid==='bn'||pid==='kh')h+='<section id="p-nn" class="panel" hidden></section>';
   (P.tabs||[]).forEach((t,i)=>{h+=`<section id="p-x${i}" class="panel" hidden><h2>${esc(t.title)}</h2><div class="scroll"><table><thead><tr>${t.cols.map((c,j)=>`<th${j>=t.cols.length-(t.rows[0]||[]).filter(x=>typeof x==='number').length?' class="num"':''}>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>'<tr>'+r.map(c=>typeof c==='number'?`<td class="num">${vn(c)}</td>`:`<td>${esc(c??'–')}</td>`).join('')+'</tr>').join('')}</tbody></table></div></section>`;});
+  if(BD.length)h+=`<section id="p-bt" class="panel" hidden><h2>Đơn giá bồi thường đã phê duyệt · ${esc(P.name)}</h2><p class="hint">${BD.length} quyết định. Chọn một tuyến có dấu ● trong danh sách để xem đơn giá ngay trong khung kết quả.</p>`+BD.map(d=>`<div class="bt">${btMeta(d)}<div class="meta">${esc(d.ward)}${d.ghichu?' · '+esc(d.ghichu):''}</div>${[...new Set(d.items.map(x=>x.road))].map(rd=>`<h3 style="margin-top:8px">${esc(rd)}</h3>`+btTable(d.items.filter(x=>x.road===rd),true)).join('')}</div>`).join('')+'</section>';
   const nf=P.rows.filter(r=>r[9]).length;
   h+=`<section id="p-about" class="panel" hidden><h2>Nguồn dữ liệu · ${esc(P.name)}</h2><table><tbody><tr><th>Văn bản</th><td>${esc(P.nq)}, hiệu lực ${esc(P.date)}.</td></tr><tr><th>Dữ liệu</th><td>${esc(P.note)} Giá hiển thị đã quy về đồng/m².</td></tr><tr><th>Phạm vi</th><td>${P.wards.length} xã, phường; ${P.rows.length.toLocaleString('vi-VN')} dòng giá.</td></tr><tr><th>Đối chiếu</th><td>Mỗi dòng ghi phụ lục, trang hoặc sheet và dòng để tra lại văn bản gốc.</td></tr><tr><th>Cần lưu ý</th><td>${nf} dòng có số liệu khác thường, trang cảnh báo khi chọn.</td></tr><tr><th>Tổng hợp</th><td>Avalue Việt Nam · KESO. Phiên bản dữ liệu ${esc(P.v)}.</td></tr></tbody></table></section>`;
   $('#panes').innerHTML=h;renderNN();
@@ -503,6 +549,9 @@ function renderNN(){
    const g=w?(has(G1)?'nhóm 1':has(G2)?'nhóm 2':'nhóm 3'):'';
    p.innerHTML='<h2>Đất nông nghiệp · Bắc Ninh</h2>'+(w?`<p class="hint">${esc(w)} thuộc ${g} (cây hằng năm, cây lâu năm, thủy sản)${has(R1)?' và nhóm 1 của đất rừng sản xuất':''}.</p>`:'')+'<div class="scroll"><table><thead><tr><th>Nhóm xã, phường</th><th class="num">Cây hằng năm, cây lâu năm, thủy sản</th><th class="num">Rừng sản xuất</th></tr></thead><tbody>'+
    `<tr><td>Nhóm 1: ${esc(G1)}</td><td class="num">90.000</td><td class="num">–</td></tr><tr><td>Nhóm 2: ${esc(G2)}</td><td class="num">80.000</td><td class="num">–</td></tr><tr><td>Nhóm 3: các xã, phường còn lại</td><td class="num">70.000</td><td class="num">–</td></tr><tr><td>Rừng SX nhóm 1: ${esc(R1)}</td><td class="num">–</td><td class="num">40.000</td></tr><tr><td>Rừng SX: các xã, phường còn lại</td><td class="num">–</td><td class="num">30.000</td></tr></tbody></table></div><div class="law">Đơn vị đồng/m² (Phụ lục 01–04, NQ 128/2025). Rừng phòng hộ, đặc dụng tính như rừng sản xuất; chăn nuôi tập trung, nông nghiệp khác tính như cây hằng năm (Điều 6).</div>`;return;}
+  if(pid==='kh'){const wi=cur!=null?P.rows[cur][0]:(st.ward[pid]??-1);if(wi<0){p.innerHTML='<h2>Đất nông nghiệp</h2><p class="hint">Chọn xã, phường hoặc một tuyến đường để xem giá đất nông nghiệp.</p>';return;}
+   const w=P.wards[wi],N=w[3]||{};const L={ALL:'Đất nông nghiệp (một mức)',CHN:'Đất trồng cây hằng năm',CLN:'Đất trồng cây lâu năm',NTS:'Đất nuôi trồng thủy sản',RSX:'Đất rừng (sản xuất, phòng hộ, đặc dụng)',LMU:'Đất làm muối'};
+   const ks=Object.keys(N);p.innerHTML=`<h2>Đất nông nghiệp · ${esc(w[0])}</h2>`+(ks.length?'<div class="scroll"><table><thead><tr><th>Loại đất (đ/m²)</th><th class="num">Vị trí 1</th><th class="num">Vị trí 2</th></tr></thead><tbody>'+ks.map(k=>`<tr><td>${esc(L[k]||k)}</td><td class="num">${N[k][0]!=null?vn(N[k][0]):'–'}</td><td class="num">${N[k][1]!=null?vn(N[k][1]):'–'}</td></tr>`).join('')+'</tbody></table></div>':'<p class="hint">Chưa đọc được giá nông nghiệp của xã, phường này từ bản scan.</p>')+'<div class="law">VT1: trong 350m từ mép đường quốc lộ, tỉnh lộ, hương lộ, liên xã, liên thôn, kênh chính; đất lúa 2 vụ; đất muối gần đường nội đồng từ 6m. VT2: còn lại (NQ 15/2025, Điều 3). Số liệu đọc từ bản scan, nên đối chiếu văn bản gốc.</div>';return;}
   if(pid!=='th')return;
   const wi=cur!=null?P.rows[cur][0]:(st.ward[pid]??-1);
   if(wi<0){p.innerHTML='<h2>Đất nông nghiệp</h2><p class="hint">Chọn xã, phường hoặc một tuyến đường để xem giá đất nông nghiệp.</p>';return;}
@@ -523,12 +572,12 @@ $('#pos').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 $('#opts').addEventListener('change',()=>calc(true));
 $('#copy').addEventListener('click',async()=>{
   if(cur==null)return;const r=P.rows[cur],w=P.wards[r[0]];
-  const lines=[`${r[1]} (${segTxt(r)}), ${w[0]}, ${P.name}`,`${KL(kind)}${$('#poswrap').hidden?'':', vị trí '+pos}: ${$('#big').textContent.trim()}`,...[...document.querySelectorAll('#steps li')].map(li=>'  '+li.children[0].textContent+': '+li.children[1].textContent),$('#law').textContent,'Nguồn: '+r[8]+'. Tra cứu giá đất 2026, Avalue Việt Nam · KESO.'];
+  const lines=[`${r[1]} (${segTxt(r)}), ${w[0]}, ${P.name}`,`${KL(kind)}${$('#poswrap').hidden?'':', vị trí '+pos}: ${$('#big').textContent.trim()}`,...[...document.querySelectorAll('#steps li')].map(li=>'  '+li.children[0].textContent+': '+li.children[1].textContent),$('#law').textContent,'Nguồn: '+r[8]+'. Tra cứu giá đất 2026, Avalue Việt Nam · KESO.',...btFor(pid,P,r).filter(x=>x.ex.length).flatMap(({d,ex})=>[`Đơn giá bồi thường theo QĐ ${d.so} ngày ${d.ngay} (${d.coquan}), dự án ${d.duan}:`,...ex.map(x=>`  ${x.loai}, ${x.vt}: ${vn(x.bt)} đ/m² (bảng giá ${x.bang?vn(x.bang):'–'})`)])];
   try{await navigator.clipboard.writeText(lines.join('\n'));toast('Đã sao chép');say('Đã chép kết quả, anh chị dán vào hồ sơ được rồi.',4000);pose('jump',2500);anim('jump');}catch(e){toast('Trình duyệt chặn sao chép');}
 });
 $('#q').value=st.q||'';
 if(!st.ward.hcm&&!st.q&&st.p==='hcm')st.ward.hcm=0;
-setProv(st.p,false).then(()=>setTimeout(()=>say('Xin chào, tôi là <b>KESO</b> của Avalue. Chọn tỉnh, gõ tên đường, tôi tính đơn giá ngay.',8000),600));
+btReady.then(()=>setProv(st.p,false)).then(()=>setTimeout(()=>say('Xin chào, tôi là <b>KESO</b> của Avalue. Chọn tỉnh, gõ tên đường, tôi tính đơn giá ngay.',8000),600));
 }
 
 </script>
