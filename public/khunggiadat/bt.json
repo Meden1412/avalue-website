@@ -674,6 +674,299 @@
 "bt": 11719000
 }
 ]
+},
+{
+"id": "tn-2209-2026",
+"pid": "tn",
+"so": "2209/QĐ-UBND",
+"ngay": "27/11/2026",
+"coquan": "UBND xã Mỹ Yên",
+"ward": "Xã Mỹ Yên",
+"duan": "Mở rộng đường cao tốc TP.HCM - Trung Lương - Mỹ Thuận đoạn qua xã Mỹ Yên (Đợt 1)",
+"chungthu": "Phương án giá đất số 80/PA-KVBL ngày 23/11/2026 của Chi nhánh Trung tâm Phát triển quỹ đất khu vực Bến Lức",
+"ghichu": "Hỗ trợ đào tạo, chuyển đổi nghề 1,5 lần giá đất nông nghiệp theo bảng giá; hỗ trợ san nền 150.000 đ/m², lên liếp 5.000 đ/m². Hiệu lực từ ngày ký.",
+"items": [
+{
+"road": "ĐT 830D",
+"seg": "QL 1A - ĐT 830C",
+"loai": "Đất ở tại nông thôn",
+"vt": "Trong 50m đầu, tiếp giáp đường hoặc cùng chủ với thửa tiếp giáp",
+"bang": 2170000,
+"bt": 16134000
+},
+{
+"road": "ĐT 830D",
+"seg": "QL 1A - ĐT 830C",
+"loai": "Đất ở tại nông thôn",
+"vt": "Trong 50m đầu, không tiếp giáp đường và không cùng chủ với thửa tiếp giáp",
+"bang": 1519000,
+"bt": 11294000
+},
+{
+"road": "Đường Hương lộ 10",
+"seg": "Ngã 5 Tân Bửu - Cầu Ông Thoàn",
+"loai": "Đất ở tại nông thôn",
+"vt": "Trong 50m đầu, tiếp giáp đường hoặc cùng chủ với thửa tiếp giáp",
+"bang": 1890000,
+"bt": 15825000
+},
+{
+"road": "Đường Hương lộ 10",
+"seg": "Ngã 5 Tân Bửu - Cầu Ông Thoàn",
+"loai": "Đất ở tại nông thôn",
+"vt": "Trong 50m đầu, không tiếp giáp đường và không cùng chủ với thửa tiếp giáp",
+"bang": 1323000,
+"bt": 11078000
+},
+{
+"road": "Đường giao thông khác nền đường ≥ 6m, có trải bê tông hoặc nhựa",
+"seg": "",
+"loai": "Đất ở tại nông thôn",
+"vt": "Trong 50m đầu, tiếp giáp đường hoặc cùng chủ với thửa tiếp giáp (đường công vụ)",
+"bang": 1420000,
+"bt": 12621000
+},
+{
+"road": "Đường giao thông khác nền đường ≥ 6m, có trải bê tông hoặc nhựa",
+"seg": "",
+"loai": "Đất ở tại nông thôn",
+"vt": "Trong 50m đầu, không tiếp giáp đường và không cùng chủ với thửa tiếp giáp (đường công vụ)",
+"bang": 994000,
+"bt": 8835000
+},
+{
+"road": "Đường giao thông khác nền đường 3m đến < 6m, có trải bê tông hoặc nhựa",
+"seg": "",
+"loai": "Đất ở tại nông thôn",
+"vt": "Trong 50m đầu, tiếp giáp đường hoặc cùng chủ với thửa tiếp giáp (đường công vụ)",
+"bang": 1380000,
+"bt": 12151000
+},
+{
+"road": "Đường giao thông khác nền đường 3m đến < 6m, có trải bê tông hoặc nhựa",
+"seg": "",
+"loai": "Đất ở tại nông thôn",
+"vt": "Trong 50m đầu, không tiếp giáp đường và không cùng chủ với thửa tiếp giáp (đường công vụ)",
+"bang": 966000,
+"bt": 8506000
+},
+{
+"road": "Đường giao thông khác nền đường 3m đến < 6m, có trải đá, sỏi đỏ hoặc bằng đất",
+"seg": "",
+"loai": "Đất ở tại nông thôn",
+"vt": "Trong 50m đầu, tiếp giáp đường hoặc cùng chủ với thửa tiếp giáp",
+"bang": 1190000,
+"bt": 6977000
+},
+{
+"road": "Đường giao thông khác nền đường 3m đến < 6m, có trải đá, sỏi đỏ hoặc bằng đất",
+"seg": "",
+"loai": "Đất ở tại nông thôn",
+"vt": "Trong 50m đầu, không tiếp giáp đường và không cùng chủ với thửa tiếp giáp",
+"bang": 833000,
+"bt": 4884000
+},
+{
+"road": "Đường giao thông khác nền đường < 3m, có trải bê tông hoặc nhựa",
+"seg": "",
+"loai": "Đất ở tại nông thôn",
+"vt": "Trong 50m đầu, tiếp giáp đường hoặc cùng chủ với thửa tiếp giáp",
+"bang": 1060000,
+"bt": 4885000
+},
+{
+"road": "Đường giao thông khác nền đường < 3m, có trải bê tông hoặc nhựa",
+"seg": "",
+"loai": "Đất ở tại nông thôn",
+"vt": "Trong 50m đầu, không tiếp giáp đường và không cùng chủ với thửa tiếp giáp",
+"bang": 820000,
+"bt": 3420000
+},
+{
+"road": "Đường giao thông khác nền đường ≥ 6m, có trải bê tông hoặc nhựa",
+"seg": "",
+"loai": "Đất sản xuất kinh doanh (thời hạn 70 năm)",
+"vt": "Trong 50m đầu, tiếp giáp đường hoặc cùng chủ với thửa tiếp giáp (đường công vụ)",
+"bang": 994000,
+"bt": 8835000
+},
+{
+"road": "ĐT 830D",
+"seg": "QL 1A - ĐT 830C",
+"loai": "Đất trồng cây hàng năm (LUC, HNK...)",
+"vt": "Trong 50m đầu, tiếp giáp đường hoặc cùng chủ với thửa tiếp giáp (QĐ ghi đoạn QL1A - ranh xã Lương Hòa)",
+"bang": 374000,
+"bt": 8099000
+},
+{
+"road": "ĐT 830D",
+"seg": "QL 1A - ĐT 830C",
+"loai": "Đất trồng cây hàng năm (LUC, HNK...)",
+"vt": "Trong 50m đầu, không tiếp giáp đường và không cùng chủ với thửa tiếp giáp (QĐ ghi đoạn QL1A - ranh xã Lương Hòa)",
+"bang": 289000,
+"bt": 5669000
+},
+{
+"road": "Đường Hương lộ 10",
+"seg": "Ngã 5 Tân Bửu - Cầu Ông Thoàn",
+"loai": "Đất trồng cây hàng năm (LUC, HNK...)",
+"vt": "Trong 50m đầu, tiếp giáp đường hoặc cùng chủ với thửa tiếp giáp",
+"bang": 374000,
+"bt": 7546000
+},
+{
+"road": "Đường Hương lộ 10",
+"seg": "Ngã 5 Tân Bửu - Cầu Ông Thoàn",
+"loai": "Đất trồng cây hàng năm (LUC, HNK...)",
+"vt": "Trong 50m đầu, không tiếp giáp đường và không cùng chủ với thửa tiếp giáp",
+"bang": 289000,
+"bt": 5282000
+},
+{
+"road": "Đường giao thông khác nền đường ≥ 6m, có trải bê tông hoặc nhựa",
+"seg": "",
+"loai": "Đất trồng cây hàng năm (LUC, HNK...)",
+"vt": "Trong 50m đầu, tiếp giáp đường hoặc cùng chủ với thửa tiếp giáp (đường công vụ)",
+"bang": 318000,
+"bt": 4586000
+},
+{
+"road": "Đường giao thông khác nền đường ≥ 6m, có trải bê tông hoặc nhựa",
+"seg": "",
+"loai": "Đất trồng cây hàng năm (LUC, HNK...)",
+"vt": "Trong 50m đầu, không tiếp giáp đường và không cùng chủ với thửa tiếp giáp (đường công vụ)",
+"bang": 289000,
+"bt": 3210000
+},
+{
+"road": "Đường giao thông khác nền đường 3m đến < 6m, có trải bê tông hoặc nhựa",
+"seg": "",
+"loai": "Đất trồng cây hàng năm (LUC, HNK...)",
+"vt": "Trong 50m đầu, tiếp giáp đường hoặc cùng chủ với thửa tiếp giáp (đường công vụ)",
+"bang": 304000,
+"bt": 4409000
+},
+{
+"road": "Đường giao thông khác nền đường 3m đến < 6m, có trải bê tông hoặc nhựa",
+"seg": "",
+"loai": "Đất trồng cây hàng năm (LUC, HNK...)",
+"vt": "Trong 50m đầu, không tiếp giáp đường và không cùng chủ với thửa tiếp giáp (đường công vụ)",
+"bang": 289000,
+"bt": 3086000
+},
+{
+"road": "Đường giao thông khác nền đường 3m đến < 6m, có trải bê tông hoặc nhựa",
+"seg": "",
+"loai": "Đất trồng cây hàng năm (LUC, HNK...)",
+"vt": "Trong 50m đầu, tiếp giáp đường hoặc cùng chủ với thửa tiếp giáp",
+"bang": 304000,
+"bt": 4001000
+},
+{
+"road": "Đường giao thông khác nền đường 3m đến < 6m, có trải bê tông hoặc nhựa",
+"seg": "",
+"loai": "Đất trồng cây hàng năm (LUC, HNK...)",
+"vt": "Trong 50m đầu, không tiếp giáp đường và không cùng chủ với thửa tiếp giáp",
+"bang": 289000,
+"bt": 2801000
+},
+{
+"road": "ĐT 830D",
+"seg": "QL 1A - ĐT 830C",
+"loai": "Đất trồng cây lâu năm",
+"vt": "Trong 50m đầu, tiếp giáp đường hoặc cùng chủ với thửa tiếp giáp (QĐ ghi đoạn QL1A - ranh xã Lương Hòa)",
+"bang": 374000,
+"bt": 8099000
+},
+{
+"road": "ĐT 830D",
+"seg": "QL 1A - ĐT 830C",
+"loai": "Đất trồng cây lâu năm",
+"vt": "Trong 50m đầu, không tiếp giáp đường và không cùng chủ với thửa tiếp giáp (QĐ ghi đoạn QL1A - ranh xã Lương Hòa)",
+"bang": 289000,
+"bt": 5669000
+},
+{
+"road": "Đường giao thông khác nền đường ≥ 6m, có trải bê tông hoặc nhựa",
+"seg": "",
+"loai": "Đất trồng cây lâu năm",
+"vt": "Trong 50m đầu, tiếp giáp đường hoặc cùng chủ với thửa tiếp giáp (đường công vụ)",
+"bang": 345000,
+"bt": 4613000
+},
+{
+"road": "Đường giao thông khác nền đường ≥ 6m, có trải bê tông hoặc nhựa",
+"seg": "",
+"loai": "Đất trồng cây lâu năm",
+"vt": "Trong 50m đầu, không tiếp giáp đường và không cùng chủ với thửa tiếp giáp (đường công vụ)",
+"bang": 289000,
+"bt": 3229000
+},
+{
+"road": "Đường giao thông khác nền đường ≥ 6m, có trải bê tông hoặc nhựa",
+"seg": "",
+"loai": "Đất trồng cây lâu năm",
+"vt": "Trong 50m đầu, tiếp giáp đường hoặc cùng chủ với thửa tiếp giáp",
+"bang": 345000,
+"bt": 4383000
+},
+{
+"road": "Đường giao thông khác nền đường ≥ 6m, có trải bê tông hoặc nhựa",
+"seg": "",
+"loai": "Đất trồng cây lâu năm",
+"vt": "Trong 50m đầu, không tiếp giáp đường và không cùng chủ với thửa tiếp giáp",
+"bang": 289000,
+"bt": 3068000
+},
+{
+"road": "Đường giao thông khác nền đường 3m đến < 6m, có trải bê tông hoặc nhựa",
+"seg": "",
+"loai": "Đất trồng cây lâu năm",
+"vt": "Trong 50m đầu, tiếp giáp đường hoặc cùng chủ với thửa tiếp giáp (đường công vụ)",
+"bang": 318000,
+"bt": 4218000
+},
+{
+"road": "Đường giao thông khác nền đường 3m đến < 6m, có trải bê tông hoặc nhựa",
+"seg": "",
+"loai": "Đất trồng cây lâu năm",
+"vt": "Trong 50m đầu, không tiếp giáp đường và không cùng chủ với thửa tiếp giáp (đường công vụ)",
+"bang": 289000,
+"bt": 2953000
+},
+{
+"road": "Đường giao thông khác nền đường 3m đến < 6m, có trải đá, sỏi đỏ hoặc bằng đất",
+"seg": "",
+"loai": "Đất trồng cây lâu năm",
+"vt": "Trong 50m đầu, tiếp giáp đường hoặc cùng chủ với thửa tiếp giáp",
+"bang": 304000,
+"bt": 3723000
+},
+{
+"road": "Đường giao thông khác nền đường 3m đến < 6m, có trải đá, sỏi đỏ hoặc bằng đất",
+"seg": "",
+"loai": "Đất trồng cây lâu năm",
+"vt": "Trong 50m đầu, không tiếp giáp đường và không cùng chủ với thửa tiếp giáp",
+"bang": 289000,
+"bt": 2606000
+},
+{
+"road": "Đường giao thông khác nền đường ≥ 6m, có trải bê tông hoặc nhựa",
+"seg": "",
+"loai": "Đất bằng chưa sử dụng",
+"vt": "Trong 50m đầu, tiếp giáp đường hoặc cùng chủ với thửa tiếp giáp (đường công vụ)",
+"bang": 374000,
+"bt": 4613000
+},
+{
+"road": "Đường giao thông khác nền đường 3m đến < 6m, có trải bê tông hoặc nhựa",
+"seg": "",
+"loai": "Đất bằng chưa sử dụng",
+"vt": "Trong 50m đầu, tiếp giáp đường hoặc cùng chủ với thửa tiếp giáp (đường công vụ)",
+"bang": 318000,
+"bt": 4218000
+}
+]
 }
 ]
 }
