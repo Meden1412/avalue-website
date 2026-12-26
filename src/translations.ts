@@ -125,8 +125,8 @@ export const translations = {
         submit: "Gửi yêu cầu tư vấn",
       },
       info: {
-        hotline: "0934 256 969",
-        email: "dungdq@avalue.vn",
+        hotline: "0933 786 622",
+        email: "duyht@avalue.vn",
         address: "Tầng 7, Số 99 Nguyễn Phong Sắc, P. Cầu Giấy, TP. Hà Nội",
         hours: "Thứ 2 - Thứ 6: 08:30 - 17:30"
       }
@@ -314,8 +314,8 @@ export const translations = {
         submit: "Send Request",
       },
       info: {
-        hotline: "0934 256 969",
-        email: "dungdq@avalue.vn",
+        hotline: "0933 786 622",
+        email: "duyht@avalue.vn",
         address: "Floor 7, 99 Nguyen Phong Sac, Cau Giay, Ha Noi City",
         hours: "Mon - Fri: 08:30 - 17:30"
       }

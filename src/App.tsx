@@ -1039,8 +1039,8 @@ return (
                   <h3 className="text-xl font-bold text-dark mb-3">8. Liên hệ về bảo mật thông tin</h3>
                   <p>
                     Nếu có câu hỏi, yêu cầu hoặc khiếu nại liên quan đến chính sách bảo mật, người dùng có thể
-                    liên hệ Avalue qua email: <strong>dungdq@avalue.vn</strong> hoặc hotline:
-                    <strong> 0934 256 969</strong>.
+                    liên hệ Avalue qua email: <strong>duyht@avalue.vn</strong> hoặc hotline:
+                    <strong> 0933 786 622</strong>.
                   </p>
                 </section>
               </div>
@@ -1126,7 +1126,7 @@ return (
                   <h3 className="text-xl font-bold text-dark mb-3">9. Liên hệ</h3>
                   <p>
                     Mọi câu hỏi liên quan đến điều khoản dịch vụ có thể gửi về email:
-                    <strong> dungdq@avalue.vn</strong> hoặc hotline: <strong>0934 256 969</strong>.
+                    <strong> duyht@avalue.vn</strong> hoặc hotline: <strong>0933 786 622</strong>.
                   </p>
                 </section>
               </div>
@@ -1164,7 +1164,7 @@ return (
 
       {/* Floating CTA for Mobile */}
 <a
-  href="tel:0934256969"
+  href="tel:0933786622"
   className="fixed bottom-5 right-5 lg:hidden z-40 bg-primary text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center"
   aria-label="Call Avalue"
 >
