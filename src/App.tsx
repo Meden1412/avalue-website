@@ -11,6 +11,8 @@ import {
 import { translations } from "./translations";
 import { COLORS } from "./constants";
 import EcardPage from "./EcardPage";
+import ServiceArticlePage from "./ServiceArticlePage";
+import { articleHref, serviceArticles } from "./serviceArticles";
 // --- Components ---
 
 const Logo = ({ className = "" }) => (
@@ -202,6 +204,10 @@ export default function App() {
     "/about"
   ];
 
+  if (path === "/dich-vu" || path.startsWith("/dich-vu/")) {
+    return <ServiceArticlePage />;
+  }
+
   const isEcardPage = !reservedPaths.includes(path) && path.length > 1;
 
   if (isEcardPage) {
@@ -222,6 +228,12 @@ export default function App() {
 const [isSubmitting, setIsSubmitting] = useState(false);
 const [submitMessage, setSubmitMessage] = useState("");
 const [legalModal, setLegalModal] = useState(null);
+
+// Cuộn đến đúng mục khi mở trang chủ từ trang bài viết (ví dụ /#contact)
+useEffect(() => {
+  const id = window.location.hash.slice(1);
+  if (id) document.getElementById(id)?.scrollIntoView();
+}, []);
 
 const handleFormChange = (
   e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -359,9 +371,10 @@ return (
 
       <div className="space-y-2 flex-1">
         {t.services.items.slice(0, 5).map((service, idx) => (
-          <div
+          <a
             key={idx}
-            className="group p-4 border-b border-light-gray last:border-b-0 hover:bg-lightGray transition-colors cursor-pointer rounded-2xl"
+            href={articleHref(serviceArticles[idx].slug)}
+            className="group block p-4 border-b border-light-gray last:border-b-0 hover:bg-lightGray transition-colors cursor-pointer rounded-2xl"
           >
             <div className="flex gap-4 items-start">
               <div className="w-11 h-11 bg-primary/5 rounded-xl flex items-center justify-center text-primary flex-shrink-0 group-hover:bg-primary group-hover:text-white transition-all">
@@ -377,7 +390,7 @@ return (
                 </p>
               </div>
             </div>
-          </div>
+          </a>
         ))}
       </div>
 
@@ -532,10 +545,10 @@ return (
                   <h3 className="text-xl font-bold mb-3 text-dark group-hover:text-primary transition-colors">{service.title}</h3>
                   <p className="text-silver text-sm leading-relaxed mb-6 flex-grow">{service.desc}</p>
                   <a
-  href="#contact"
+  href={articleHref(serviceArticles[idx].slug)}
   className="inline-flex items-center gap-2 text-dark font-bold text-xs uppercase tracking-wider group-hover:gap-4 transition-all"
 >
-  {lang === "vi" ? "Tìm hiểu thêm" : "Learn more"}
+  {lang === "vi" ? "Tìm hiểu thêm" : "Read more (Vietnamese)"}
   <ChevronRight size={14} className="text-primary" />
 </a>
                 </motion.div>
